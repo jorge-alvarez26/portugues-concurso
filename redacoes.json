@@ -1,0 +1,596 @@
+[
+{
+"id": "red-dis-01",
+"g": "dis",
+"tit": "Desinformação nas redes sociais",
+"tema": "Desafios para o combate à desinformação nas redes sociais no Brasil",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"Os algoritmos de recomendação costumam destacar conteúdos que geram reações intensas, e informações falsas se espalham, muitas vezes, mais depressa que as verdadeiras.",
+"A liberdade de expressão é um direito, mas a circulação de boatos pode prejudicar a saúde, as eleições e a convivência social."
+],
+"chaves": [
+"desinform",
+"falsa",
+"fake",
+"notícia",
+"rede",
+"social",
+"algoritm",
+"informa",
+"verdade",
+"plataforma",
+"digital"
+],
+"modelo": "No Brasil, a desinformação nas redes sociais tornou-se um problema que ameaça a democracia. Nesse contexto, a filósofa Hannah Arendt alertava que a mentira organizada corrói a verdade factual, base da vida política. Hoje, esse risco se agrava porque os algoritmos priorizam conteúdos que geram engajamento, e não os que são verdadeiros.\n\nAlém disso, a falta de letramento digital amplia o alcance das notícias falsas. Isso ocorre pois muitos cidadãos compartilham informações sem checar a fonte, o que favorece golpes e a polarização. Assim, a liberdade de expressão, garantida pela Constituição Federal de 1988, passa a ser usada para ferir outros direitos, como o acesso à informação confiável.\n\nPortanto, cabe ao Ministério da Educação incluir o letramento midiático nos currículos escolares, por meio de oficinas de checagem de fatos, a fim de formar jovens críticos. Ademais, as plataformas digitais devem sinalizar conteúdos falsos, mediante fiscalização do Poder Público, para que a verdade volte a orientar o debate."
+},
+{
+"id": "red-dis-02",
+"g": "dis",
+"tit": "Inteligência artificial e trabalho",
+"tema": "Impactos da inteligência artificial generativa no mercado de trabalho brasileiro",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"Ferramentas de inteligência artificial já escrevem textos, criam imagens e respondem a clientes, tarefas antes feitas apenas por pessoas.",
+"Especialistas apontam que algumas funções tendem a desaparecer, enquanto outras exigem novas habilidades e formação contínua."
+],
+"chaves": [
+"inteligência artificial",
+"automa",
+"trabalh",
+"emprego",
+"tecnolog",
+"profission",
+"qualifica",
+"mercado",
+"máquina",
+"ferrament"
+],
+"modelo": "A obra “Tempos Modernos”, de Charles Chaplin, retrata o operário engolido pela máquina. No Brasil atual, a inteligência artificial generativa reedita essa questão ao automatizar tarefas antes realizadas por pessoas, o que preocupa trabalhadores de diversas áreas.\n\nNesse sentido, o problema decorre da rapidez da mudança tecnológica e da desigualdade na formação profissional. Isso acontece porque grande parte da população não tem acesso a cursos de qualificação, o que amplia a distância entre quem domina as novas ferramentas e quem perde o emprego. Dessa forma, a inovação, em vez de gerar prosperidade coletiva, aprofunda a exclusão social.\n\nPortanto, é necessário que o Ministério do Trabalho e Emprego amplie programas de requalificação, por meio de parcerias com escolas técnicas e empresas, com o objetivo de preparar os trabalhadores para novas funções. Além disso, o Congresso Nacional deve discutir regras que protejam empregos, a fim de que a tecnologia sirva às pessoas."
+},
+{
+"id": "red-dis-03",
+"g": "dis",
+"tit": "Apostas on-line",
+"tema": "Os efeitos das apostas on-line sobre as famílias brasileiras",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"Aplicativos de apostas permitem jogar pelo celular a qualquer hora, e a propaganda promete ganhos rápidos a quem participa.",
+"Famílias relatam dívidas, brigas e comprometimento da renda destinada a alimentação e moradia."
+],
+"chaves": [
+"aposta",
+"jogo",
+"vício",
+"dívida",
+"endivida",
+"família",
+"renda",
+"consum",
+"orçamento",
+"publicidade",
+"celular"
+],
+"modelo": "Segundo o sociólogo Zygmunt Bauman, a sociedade contemporânea é marcada pela busca imediata de prazer e pelo consumo. Nesse cenário, as apostas on-line, popularizadas por meio de anúncios e de influenciadores digitais, tornaram-se um grave problema para as famílias brasileiras.\n\nEm primeiro lugar, a facilidade de apostar pelo celular estimula o vício e o endividamento. Isso ocorre porque a promessa de ganho rápido atrai, sobretudo, pessoas de baixa renda, que acabam comprometendo o orçamento doméstico. Ademais, a publicidade agressiva ignora os riscos, o que contraria a Lei do Superendividamento, que busca proteger o consumidor.\n\nPortanto, o Ministério da Fazenda deve fiscalizar as empresas de apostas, por meio de multas e do bloqueio de propagandas enganosas, a fim de reduzir o assédio ao consumidor. Paralelamente, as escolas precisam promover aulas de educação financeira, com exemplos reais, de modo que os jovens aprendam a lidar com o dinheiro e com os riscos do jogo."
+},
+{
+"id": "red-dis-04",
+"g": "dis",
+"tit": "Eventos climáticos extremos nas cidades",
+"tema": "Desafios para a adaptação das cidades brasileiras a eventos climáticos extremos",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"Chuvas intensas, secas prolongadas e ondas de calor têm afetado cidades de diferentes regiões do país.",
+"Áreas de encostas, margens de rios e periferias costumam sofrer mais, por terem menos infraestrutura."
+],
+"chaves": [
+"clima",
+"chuva",
+"enchente",
+"calor",
+"cidade",
+"extremo",
+"risco",
+"moradia",
+"urbano",
+"ambient",
+"desastre"
+],
+"modelo": "A Constituição Federal de 1988 garante o direito à moradia e à vida. No entanto, as enchentes, os deslizamentos e as ondas de calor mostram que as cidades brasileiras ainda não estão preparadas para eventos climáticos extremos, que se tornam mais frequentes.\n\nIsso acontece, em primeiro lugar, porque o crescimento urbano ocorreu sem planejamento, com ocupação de encostas e de margens de rios. Além disso, a falta de investimento em drenagem e em áreas verdes agrava os impactos, sobretudo nas periferias. Dessa forma, a população mais pobre sofre as maiores perdas, o que revela uma desigualdade ambiental.\n\nPortanto, as prefeituras devem revisar os planos diretores, por meio do mapeamento das áreas de risco e de obras de drenagem, com o objetivo de proteger os moradores. Ademais, o Governo Federal precisa financiar programas de moradia segura, a fim de que ninguém dependa de abrigos improvisados após cada tragédia."
+},
+{
+"id": "red-dis-05",
+"g": "dis",
+"tit": "Saúde mental dos jovens",
+"tema": "Caminhos para garantir a saúde mental dos jovens na era digital",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"O uso intenso de redes sociais expõe adolescentes à comparação constante, ao cyberbullying e à falta de sono.",
+"Muitos jovens enfrentam dificuldade para encontrar atendimento psicológico gratuito perto de casa."
+],
+"chaves": [
+"saúde mental",
+"jovem",
+"adolescen",
+"ansiedade",
+"rede",
+"social",
+"psicólog",
+"digital",
+"internet",
+"escola",
+"emocional"
+],
+"modelo": "Na obra “Sociedade do cansaço”, o filósofo Byung-Chul Han afirma que o excesso de desempenho e de estímulos adoece o sujeito contemporâneo. No Brasil, essa realidade atinge os jovens, que enfrentam ansiedade e solidão em meio ao uso intenso de redes sociais.\n\nNesse sentido, a comparação constante com vidas aparentemente perfeitas gera frustração e baixa autoestima. Isso ocorre porque as plataformas valorizam a exposição e a aprovação em curtidas, o que pressiona adolescentes ainda em formação. Ademais, o acesso restrito a psicólogos na rede pública dificulta o cuidado precoce.\n\nPortanto, o Ministério da Saúde deve ampliar o número de psicólogos nas unidades básicas, por meio de concursos e de convênios com universidades, a fim de garantir atendimento gratuito. Paralelamente, as escolas precisam promover rodas de conversa sobre o uso consciente da internet, de modo que os alunos aprendam a pedir ajuda."
+},
+{
+"id": "red-dis-06",
+"g": "dis",
+"tit": "Trabalho de cuidado e envelhecimento",
+"tema": "Desafios para a valorização do trabalho de cuidado diante do envelhecimento da população brasileira",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"A população brasileira está envelhecendo, e cresce a necessidade de pessoas que cuidem de idosos, de crianças e de pessoas com deficiência.",
+"Grande parte desse cuidado é feita por mulheres, dentro de casa, sem remuneração e sem apoio do poder público."
+],
+"chaves": [
+"cuidado",
+"idos",
+"envelhec",
+"mulher",
+"família",
+"trabalho",
+"gênero",
+"saúde",
+"domicil",
+"dependent"
+],
+"modelo": "O Estatuto da Pessoa Idosa assegura prioridade e dignidade a quem envelhece. Todavia, no Brasil, o aumento da população idosa revela um problema pouco debatido: o trabalho de cuidado, realizado sobretudo por mulheres, sem remuneração e sem reconhecimento.\n\nEm primeiro lugar, a ausência de serviços públicos, como centros-dia e atendimento domiciliar, transfere às famílias uma grande sobrecarga. Isso ocorre porque as mulheres, historicamente associadas ao cuidado, abandonam estudos e empregos para atender parentes dependentes. Dessa forma, a desigualdade de gênero se perpetua.\n\nPortanto, o Governo Federal deve ampliar a rede de cuidados, por meio de centros-dia e de equipes de saúde que visitem as residências, com o objetivo de aliviar as famílias. Além disso, a mídia precisa divulgar campanhas que valorizem o cuidado como responsabilidade coletiva, a fim de que homens e mulheres dividam essa tarefa."
+},
+{
+"id": "red-art-01",
+"g": "art",
+"tit": "Celular na sala de aula",
+"tema": "A restrição ao uso de celulares nas escolas",
+"cmd": "Escreva um artigo de opinião, com título, defendendo um ponto de vista sobre o tema. Use argumentos e termine com um fecho que retome sua posição.",
+"mot": [
+"Professores relatam que notificações e redes sociais disputam a atenção dos estudantes durante as aulas.",
+"Outros educadores lembram que o celular também serve para pesquisar, registrar e aprender."
+],
+"chaves": [
+"celular",
+"escola",
+"aula",
+"aluno",
+"estudante",
+"atenção",
+"tecnolog",
+"professor",
+"proibi",
+"restri"
+],
+"modelo": "Celular na sala de aula: proibir resolve?\n\nProibir o celular na sala de aula resolve o problema da distração? Defendo que a restrição é necessária, desde que acompanhada de educação digital.\n\nEm primeiro lugar, o aparelho disputa a atenção dos estudantes com redes sociais e jogos, o que prejudica a concentração. Isso acontece porque as plataformas foram desenhadas para prender o usuário, e não para favorecer a aprendizagem. Além disso, a leitura e o debate em grupo exigem presença, algo que as notificações interrompem a todo instante.\n\nNo entanto, a proibição isolada não ensina o uso consciente da tecnologia. Por isso, as escolas devem manter momentos pedagógicos em que o celular seja ferramenta de pesquisa, sob orientação do professor.\n\nConclui-se, portanto, que a melhor saída combina regras claras e formação crítica. Afinal, o jovem que aprende a se desconectar também aprende a escolher quando usar a tecnologia a seu favor."
+},
+{
+"id": "red-art-02",
+"g": "art",
+"tit": "Educação física na escola",
+"tema": "A importância da educação física e do esporte na formação dos estudantes",
+"cmd": "Escreva um artigo de opinião, com título, defendendo um ponto de vista sobre o tema. Use argumentos e termine com um fecho que retome sua posição.",
+"mot": [
+"Muitas escolas reduzem o tempo das aulas práticas para priorizar outras disciplinas.",
+"Atividades físicas coletivas ajudam na saúde, na convivência e no rendimento escolar."
+],
+"chaves": [
+"educação física",
+"esporte",
+"escola",
+"saúde",
+"aluno",
+"estudante",
+"atividade",
+"corpo",
+"jogo",
+"coletiv"
+],
+"modelo": "Educação física na escola vai além do jogo\n\nA educação física costuma ser vista como um intervalo entre as “matérias sérias”. Considero essa visão equivocada, pois a disciplina forma corpo, mente e cidadania.\n\nPrimeiramente, o movimento regular contribui para a saúde e para a disposição, o que favorece a concentração nas outras aulas. Além disso, os esportes coletivos ensinam a respeitar regras, a lidar com a derrota e a cooperar, habilidades que nenhuma prova mede por completo.\n\nPor outro lado, há quem alegue que o tempo das aulas práticas deveria ser usado para reforçar conteúdos. No entanto, esse argumento ignora que estudantes saudáveis e motivados aprendem melhor.\n\nPortanto, as escolas precisam preservar e ampliar a educação física, com professores qualificados e espaços adequados. Afinal, quem aprende a jogar em equipe aprende também a viver em sociedade."
+},
+{
+"id": "red-car-01",
+"g": "car",
+"tit": "Carta aberta: árvores e calor",
+"tema": "A falta de arborização e o calor intenso nos bairros",
+"cmd": "Escreva uma carta aberta à prefeita ou ao prefeito de sua cidade, expondo o problema, apresentando argumentos e fazendo uma solicitação clara.",
+"mot": [
+"Bairros com poucas árvores costumam registrar temperaturas mais altas e menos conforto em praças e pontos de ônibus.",
+"Moradores pedem sombra, calçadas permeáveis e plantio de árvores nativas."
+],
+"chaves": [
+"árvore",
+"arboriza",
+"calor",
+"sombra",
+"bairro",
+"praça",
+"temperatura",
+"plant",
+"moradores",
+"cidade"
+],
+"modelo": "Cidade, 3 de dezembro de 2026.\n\nPrezada Prefeita,\n\nEscrevo, em nome de moradores do nosso bairro, para pedir atenção a um problema que afeta nosso dia a dia: a falta de árvores nas ruas e nas praças. Nos meses mais quentes, o calor torna as caminhadas e a espera pelo ônibus muito desconfortáveis, sobretudo para idosos e crianças.\n\nAlém disso, a ausência de sombra aumenta a temperatura do asfalto e contribui para as ilhas de calor. Árvores nativas, por outro lado, melhoram o ar, absorvem a água da chuva e abrigam aves.\n\nPor isso, solicito que a Prefeitura crie um programa de plantio de árvores nativas, com a participação das escolas e das associações de moradores, e que priorize os pontos de ônibus e as praças. Dessa forma, a cidade ganha em saúde e em qualidade de vida.\n\nCertos de sua atenção, agradecemos.\n\nRespeitosamente,\nMaria Souza, moradora do bairro."
+},
+{
+"id": "red-car-02",
+"g": "car",
+"tit": "Carta de leitor: calçadas acessíveis",
+"tema": "A acessibilidade nas calçadas e nos espaços públicos",
+"cmd": "Escreva uma carta de leitor a um jornal, comentando o problema, argumentando e propondo uma solução.",
+"mot": [
+"Calçadas quebradas, degraus e postes no meio do caminho dificultam a locomoção de pessoas com deficiência e de idosos.",
+"A legislação brasileira prevê acessibilidade, mas a fiscalização nem sempre acontece."
+],
+"chaves": [
+"calçada",
+"acessib",
+"deficien",
+"cadeirante",
+"idos",
+"rampa",
+"mobilidade",
+"espaço",
+"público",
+"locomo"
+],
+"modelo": "Senhor Editor,\n\nEscrevo em relação à reportagem sobre a mobilidade nas cidades. Acrescento um ponto essencial: a situação das calçadas. Em muitos bairros, há buracos, degraus e postes no meio do caminho, o que impede que cadeirantes, idosos e pais com carrinhos de bebê circulem com segurança.\n\nA Lei Brasileira de Inclusão garante o direito à acessibilidade, mas a fiscalização é frágil e muitos proprietários desconhecem suas responsabilidades. Assim, quem deveria ter liberdade de ir e vir depende da ajuda de terceiros ou desiste de sair de casa.\n\nPortanto, é urgente que as prefeituras fiscalizem as calçadas e orientem os moradores, por meio de campanhas e de prazos para a reforma. Com isso, a cidade se tornará mais justa para todos.\n\nAtenciosamente,\nJoão Almeida, leitor."
+},
+{
+"id": "red-cro-01",
+"g": "cro",
+"tit": "Crônica: o celular no jantar",
+"tema": "O cotidiano em família na era das telas",
+"cmd": "Escreva uma crônica, em tom leve e reflexivo, a partir de uma cena do cotidiano ligada ao tema.",
+"mot": [
+"Muitas famílias fazem refeições com o celular à mesa.",
+"Uma cena simples pode revelar muito sobre como nos relacionamos hoje."
+],
+"chaves": [
+"celular",
+"mesa",
+"família",
+"jantar",
+"tela",
+"conversa",
+"silêncio",
+"olhar"
+],
+"modelo": "Na hora do jantar\n\nSábado à noite, a mesa estava posta: arroz, feijão e um frango que a vovó insistia em chamar de “simples”. Ninguém, porém, parecia notar o cheiro. Cada qual, de cabeça baixa, conversava com uma tela.\n\nFoi o Pedrinho, de sete anos, quem rompeu o silêncio. Levantou o garfo como quem ergue uma bandeira e anunciou:\n\n— Vovó, o seu frango tem sinal de wi-fi?\n\nTodos riram, e os aparelhos, um a um, foram pousando ao lado dos pratos. A avó, satisfeita, contou como conheceu o vovô num baile de interior, sem foto, sem mensagem, só com coragem.\n\nDepois do café, ninguém lembrou de olhar as notificações. Descobri, naquela noite, que o melhor sinal é o do olhar de quem está à nossa frente."
+},
+{
+"id": "red-con-01",
+"g": "con",
+"tit": "Conto: a última chuva",
+"tema": "A seca e a esperança no sertão",
+"cmd": "Escreva um conto com narrador, personagens, tempo, espaço, conflito e desfecho, relacionado ao tema.",
+"mot": [
+"A estiagem prolongada obriga famílias a percorrer longas distâncias em busca de água.",
+"Mesmo assim, a esperança aparece em pequenos gestos."
+],
+"chaves": [
+"seca",
+"chuva",
+"sertão",
+"água",
+"esperança",
+"menina",
+"poço",
+"nuvem",
+"terra"
+],
+"modelo": "Havia três anos que não chovia em Pedra Branca. Dona Zefa, viúva e teimosa, carregava todo dia a lata d’água pela estrada de terra, acompanhada da neta Lia, de dez anos.\n\nCerta manhã, o poço secou de vez. A menina olhou o fundo escuro e perguntou:\n\n— Vó, a gente vai embora?\n\nA velha apertou o lenço na cabeça e respondeu que não. Em vez disso, guardou sementes de feijão numa lata e as enterrou no quintal.\n\n— Planta-se na fé — disse.\n\nNa semana seguinte, o vento mudou. Lia, que vigiava o céu, avistou uma nuvem gorda e escura vindo do poente. Gritou. Os vizinhos saíram às portas. Quando as primeiras gotas caíram, a terra exalou aquele cheiro de vida que ninguém esquecera.\n\nDona Zefa riu e chorou ao mesmo tempo. Dias depois, o feijão brotou, verde e orgulhoso, como se soubesse que a espera havia acabado."
+},
+{
+"id": "red-poe-01",
+"g": "poe",
+"tit": "Poema: cidade e silêncio",
+"tema": "A vida nas grandes cidades",
+"cmd": "Escreva um poema (em versos e estrofes), com linguagem figurada, sobre o tema.",
+"mot": [
+"As cidades grandes concentram pressa, barulho e solidão.",
+"Ainda assim, pequenos encontros resistem entre prédios e avenidas."
+],
+"chaves": [
+"cidade",
+"pressa",
+"rua",
+"prédio",
+"solidão",
+"multidão",
+"barulho",
+"silêncio",
+"luz"
+],
+"modelo": "Cidade, tua pressa é um rio\nque arrasta o dia sem olhar para trás.\nNos teus prédios, janelas acesas\nsão pequenas luas que ninguém vê.\n\nO ônibus passa lotado de sonhos,\ncada rosto, uma história guardada.\nA multidão é um mar de ombros\nonde todo mundo é ilha e ninguém ancora.\n\nMas na esquina, uma senhora vende flores,\ne o perfume rasga o concreto.\nUm “bom dia” solto, quase sem querer,\né ponte entre duas solidões.\n\nQue a cidade aprenda, enfim, a respirar:\nque a pressa dê lugar ao encontro,\ne o barulho, ao canto miúdo\nde quem ainda acredita em gente."
+},
+{
+"id": "red-res-01",
+"g": "res",
+"tit": "Resenha crítica de um filme",
+"tema": "Filmes sobre memória, família e identidade",
+"cmd": "Escreva uma resenha crítica de um filme, livro ou série real que você conheça, com resumo breve, análise e avaliação.",
+"mot": [
+"Uma boa resenha informa o leitor e apresenta um julgamento fundamentado.",
+"Evite revelar o final da obra."
+],
+"chaves": [
+"filme",
+"obra",
+"enredo",
+"personagem",
+"direção",
+"roteiro",
+"atuação",
+"crítica",
+"recomend",
+"história"
+],
+"modelo": "“Ainda Estou Aqui”: memória como resistência\n\nO filme dirigido por Walter Salles conta a história de Eunice Paiva, que precisa reconstruir a vida da família depois do desaparecimento do marido durante a ditadura militar. O enredo acompanha o cotidiano da casa, aos poucos tomado pela angústia e pela incerteza.\n\nA principal qualidade da obra está na contenção. A direção evita cenas de violência explícita e prefere mostrar o impacto da perda nos gestos e nos silêncios. A atuação de Fernanda Torres sustenta essa escolha, pois transmite dor e firmeza sem exageros.\n\nHá, contudo, momentos em que o ritmo se arrasta, o que pode cansar o público menos paciente.\n\nAinda assim, trata-se de uma obra necessária, que transforma a memória em ato de resistência. Recomendo-a a quem deseja compreender como a história política atravessa a intimidade das famílias."
+},
+{
+"id": "red-not-01",
+"g": "not",
+"tit": "Notícia: mutirão de vacinação",
+"tema": "Campanhas de vacinação e saúde pública",
+"cmd": "Redija uma notícia com título, lide (quem, o quê, quando, onde, por quê) e desenvolvimento, em linguagem objetiva e impessoal.",
+"mot": [
+"Dados fictícios podem ser usados, desde que indicados como exemplo.",
+"A notícia deve ser objetiva, sem opinião do autor."
+],
+"chaves": [
+"vacina",
+"saúde",
+"campanha",
+"posto",
+"população",
+"imunização",
+"doses",
+"secretaria",
+"crianças"
+],
+"modelo": "Prefeitura realiza mutirão de vacinação neste sábado\n\nA Secretaria Municipal de Saúde realiza, neste sábado (5), um mutirão de vacinação em 20 postos da cidade, das 8h às 17h, com o objetivo de atualizar as cadernetas de crianças e adolescentes.\n\nSegundo a coordenadora do programa, a ação busca ampliar a cobertura vacinal, que caiu nos últimos anos. Estarão disponíveis vacinas do calendário básico, entre elas contra sarampo, poliomielite e febre amarela.\n\nOs responsáveis devem levar a caderneta de vacinação e um documento com foto. Crianças desacompanhadas só serão atendidas com autorização por escrito.\n\nA lista dos postos participantes pode ser consultada no site da prefeitura. Em caso de dúvida, a população deve procurar a unidade de saúde mais próxima."
+},
+{
+"id": "red-edi-01",
+"g": "edi",
+"tit": "Editorial: transporte público",
+"tema": "A qualidade do transporte coletivo nas cidades",
+"cmd": "Escreva um editorial que expresse a posição de um jornal sobre o tema, em linguagem formal e impessoal, com argumentos e conclusão.",
+"mot": [
+"O editorial expressa a opinião institucional do veículo, e não de um autor individual.",
+"Costuma terminar com um posicionamento ou apelo."
+],
+"chaves": [
+"transporte",
+"ônibus",
+"metrô",
+"passagem",
+"tarifa",
+"trânsito",
+"cidade",
+"mobilidade",
+"coletivo"
+],
+"modelo": "O direito de chegar\n\nO transporte coletivo é a espinha dorsal de qualquer cidade. No Brasil, porém, trabalhadores perdem horas em ônibus lotados, caros e pouco pontuais. Esta situação, além de desgastar a população, reduz a produtividade e agrava o trânsito.\n\nEm primeiro lugar, a tarifa pesa no orçamento das famílias mais pobres, que gastam parte considerável da renda para ir ao trabalho. Além disso, a falta de faixas exclusivas e de integração entre linhas torna as viagens longas e imprevisíveis.\n\nÉ preciso, portanto, tratar a mobilidade como política de Estado. Os governos devem investir em corredores de ônibus, em integração tarifária e em fiscalização dos contratos com as empresas.\n\nEste jornal defende que a cidade pertence a quem a move. Garantir transporte digno é garantir o direito de chegar."
+},
+{
+"id": "red-dsc-01",
+"g": "dsc",
+"tit": "Discurso de formatura",
+"tema": "Educação como caminho de transformação social",
+"cmd": "Escreva um discurso para uma cerimônia de formatura, com saudação, desenvolvimento e encerramento, em linguagem adequada à situação oral.",
+"mot": [
+"O discurso dirige-se diretamente à plateia.",
+"Usa tom inspirador, mas respeitoso."
+],
+"chaves": [
+"formatura",
+"educação",
+"futuro",
+"sonho",
+"professor",
+"família",
+"jovem",
+"transforma",
+"esperança"
+],
+"modelo": "Senhoras e senhores, queridos formandos, familiares e professores,\n\nHoje celebramos uma conquista que não pertence a uma só pessoa. Cada diploma carrega noites de estudo, sacrifícios de famílias e a paciência de mestres que acreditaram em nós.\n\nSabemos que a educação não resolve tudo, mas muda o ponto de partida. Foi por meio dela que muitos de nós descobrimos que o lugar onde nascemos não decide o lugar aonde chegaremos.\n\nPor isso, ao sair daqui, lembremos de quem ficou pelo caminho. Que o conhecimento adquirido seja usado para abrir portas, e não para fechá-las.\n\nAgradeço aos professores, que ensinaram além das aulas; aos pais, que sustentaram nossos sonhos; e aos colegas, que tornaram a jornada mais leve.\n\nQue o futuro nos encontre corajosos e solidários. Muito obrigado!"
+},
+{
+"id": "red-ema-01",
+"g": "ema",
+"tit": "E-mail formal à direção",
+"tema": "Solicitação de reposição de aulas por falta de professor",
+"cmd": "Escreva um e-mail formal à direção da escola, com assunto, saudação, exposição do problema, pedido objetivo e despedida.",
+"mot": [
+"O e-mail formal usa linguagem clara, cortês e objetiva.",
+"Deve indicar o assunto e o pedido com precisão."
+],
+"chaves": [
+"solicit",
+"aula",
+"professor",
+"reposição",
+"escola",
+"direção",
+"turma",
+"prazo",
+"aluno"
+],
+"modelo": "Assunto: Solicitação de reposição de aulas de Matemática\n\nPrezada Diretora,\n\nEscrevo, em nome da turma 3º B, para solicitar a reposição das aulas de Matemática que não foram ministradas nas últimas três semanas, em razão da ausência do professor titular.\n\nComo o conteúdo faltante é cobrado nas avaliações do próximo mês, os estudantes temem prejuízos ao desempenho e à preparação para o vestibular.\n\nDiante disso, pedimos que a escola organize aulas de reposição em contraturno, preferencialmente a partir da próxima semana, ou indique outra solução que considere adequada.\n\nColocamo-nos à disposição para conversar e colaborar com a organização dos horários.\n\nAgradecemos desde já a atenção.\n\nAtenciosamente,\nAna Lima\nRepresentante da turma 3º B"
+},
+{
+"id": "red-rel-01",
+"g": "rel",
+"tit": "Relato pessoal: primeiro emprego",
+"tema": "A entrada dos jovens no mercado de trabalho",
+"cmd": "Escreva um relato pessoal, em primeira pessoa, sobre uma experiência ligada ao tema, com sequência temporal e reflexão final.",
+"mot": [
+"O relato conta um fato vivido, com marcas de tempo e sentimentos.",
+"Termina com aprendizado ou reflexão."
+],
+"chaves": [
+"emprego",
+"trabalho",
+"primeiro",
+"jovem",
+"experiência",
+"entrevista",
+"aprend",
+"medo",
+"dia"
+],
+"modelo": "Meu primeiro dia de trabalho\n\nLembro bem da manhã em que comecei como auxiliar em uma padaria do bairro. Eu tinha dezessete anos e acordei antes do despertador, com um frio na barriga que não passava.\n\nChegando lá, o dono me entregou um avental e disse apenas: “Observe”. Passei horas vendo como se atendia, como se embalava o pão e como se contava o troco sem errar. No início, derrubei uma bandeja de roscas, e senti o rosto arder de vergonha. Uma colega sorriu e me ajudou a recolher tudo.\n\nÀ tarde, já conseguia atender sozinho dois clientes. Ao fim do expediente, estava exausto, mas orgulhoso.\n\nHoje percebo que aquele dia me ensinou mais do que paciência: aprendi que ninguém nasce sabendo e que pedir ajuda também é um jeito de crescer."
+},
+{
+"id": "red-ofi-01",
+"g": "ofi",
+"tit": "Ofício a órgão público",
+"tema": "Solicitação de manutenção da iluminação pública",
+"cmd": "Redija um ofício, conforme o Manual de Redação da Presidência da República, com cabeçalho, vocativo, texto, fecho e assinatura.",
+"mot": [
+"O ofício é impessoal, formal e padronizado.",
+"Usa o vocativo e o fecho adequados ao destinatário."
+],
+"chaves": [
+"ofício",
+"solicit",
+"iluminação",
+"senhor",
+"vossa",
+"prefeitura",
+"secretaria",
+"manutenção",
+"atenciosamente"
+],
+"modelo": "Ofício nº 15/2026\n\nCidade, 3 de dezembro de 2026.\n\nAo Senhor\nJosé Pereira\nSecretário Municipal de Obras\n\nAssunto: Manutenção da iluminação pública na Rua das Flores\n\nSenhor Secretário,\n\n1. Dirijo-me a Vossa Senhoria para solicitar a manutenção da iluminação pública na Rua das Flores, onde dez postes estão apagados há mais de um mês.\n\n2. A situação compromete a segurança dos moradores e dos pedestres, sobretudo no período noturno.\n\n3. Diante do exposto, solicito que sejam adotadas as providências necessárias para a troca das lâmpadas no prazo de quinze dias.\n\nAtenciosamente,\n\nMaria Souza\nPresidente da Associação de Moradores"
+},
+{
+"id": "red-rec-01",
+"g": "rec",
+"tit": "Carta de reclamação",
+"tema": "Defesa dos direitos do consumidor em serviços digitais",
+"cmd": "Escreva uma carta de reclamação a uma empresa, com descrição do problema, fundamento e pedido de solução.",
+"mot": [
+"A carta de reclamação deve ser educada, objetiva e firme.",
+"Cite o direito do consumidor sem exageros."
+],
+"chaves": [
+"reclama",
+"consumidor",
+"empresa",
+"serviço",
+"cobrança",
+"cancel",
+"prazo",
+"direito",
+"solicit",
+"contrato"
+],
+"modelo": "Prezados Senhores,\n\nSou cliente do plano de internet fixa há dois anos e escrevo para reclamar da cobrança indevida de duas mensalidades após o cancelamento do serviço, solicitado em 10 de outubro e registrado sob o protocolo 12345.\n\nApesar de ter devolvido os equipamentos, continuo recebendo faturas em meu nome. Essa prática contraria o Código de Defesa do Consumidor, que proíbe cobranças por serviço não prestado.\n\nPor isso, solicito o estorno dos valores cobrados e a confirmação, por escrito, do cancelamento do contrato, no prazo de dez dias. Caso não haja solução, procurarei os órgãos de defesa do consumidor.\n\nAtenciosamente,\nCarlos Mendes"
+},
+{
+"id": "red-dvc-01",
+"g": "dvc",
+"tit": "Divulgação científica",
+"tema": "Sono, saúde e desempenho nos estudos",
+"cmd": "Escreva um texto de divulgação científica, para o público geral, explicando o tema com clareza, exemplos e linguagem acessível.",
+"mot": [
+"O texto explica um conceito científico a quem não é especialista.",
+"Evite afirmações sem base e termos técnicos sem explicação."
+],
+"chaves": [
+"sono",
+"cérebro",
+"memória",
+"pesquisa",
+"estudo",
+"saúde",
+"descanso",
+"aprend",
+"hora",
+"cientista"
+],
+"modelo": "Dormir bem ajuda a aprender\n\nMuita gente acredita que virar a noite estudando é sinal de dedicação. Pesquisas em neurociência, porém, indicam o contrário: durante o sono, o cérebro organiza as informações do dia e fortalece as memórias.\n\nEsse processo ocorre principalmente nas fases mais profundas do descanso. É como se o cérebro arrumasse uma biblioteca, guardando cada livro na prateleira certa. Sem essa arrumação, o conteúdo estudado tende a se perder com mais facilidade.\n\nAlém disso, a falta de sono prejudica a atenção e o humor, o que atrapalha o raciocínio na hora da prova.\n\nPor isso, especialistas recomendam, em geral, dormir entre sete e nove horas por noite. Estudar com disciplina e descansar são, portanto, partes do mesmo plano."
+},
+{
+"id": "red-fab-01",
+"g": "fab",
+"tit": "Fábula moderna",
+"tema": "Honestidade e cooperação",
+"cmd": "Escreva uma fábula com animais como personagens, um conflito simples e uma moral explícita ao final.",
+"mot": [
+"Fábulas usam animais para falar de comportamentos humanos.",
+"A moral aparece no final, em frase curta."
+],
+"chaves": [
+"raposa",
+"coruja",
+"lobo",
+"animal",
+"floresta",
+"moral",
+"honest",
+"amigo",
+"ajuda",
+"cooper"
+],
+"modelo": "A coruja e a raposa\n\nNuma floresta distante, vivia uma raposa famosa pela esperteza. Certo dia, ela descobriu que o rio estava secando e, em vez de avisar os outros bichos, decidiu guardar a água de uma lagoa só para si.\n\nA coruja, que tudo observava do alto, percebeu o segredo e chamou os animais. Todos juntos cavaram um canal e levaram a água a cada toca.\n\nA raposa, sozinha, viu a lagoa secar sob o sol, pois ninguém lhe trouxe uma gota quando precisou.\n\nEnvergonhada, pediu desculpas e passou a ajudar. A coruja, sábia, disse apenas:\n\nMoral: quem divide a água nunca morre de sede."
+},
+{
+"id": "red-dis-07",
+"g": "dis",
+"tit": "Segurança alimentar",
+"tema": "Desafios para reduzir o desperdício de alimentos e garantir segurança alimentar no Brasil",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"Toneladas de alimentos são descartadas todos os anos, da produção ao consumo doméstico.",
+"Ao mesmo tempo, milhões de brasileiros enfrentam insegurança alimentar."
+],
+"chaves": [
+"alimento",
+"desperdício",
+"fome",
+"segurança alimentar",
+"produção",
+"consumo",
+"descarte",
+"doação",
+"pobreza",
+"comida"
+],
+"modelo": "Josué de Castro, em “Geografia da fome”, mostrou que a fome no Brasil é um problema social, e não natural. Atualmente, essa realidade contrasta com o desperdício de alimentos, que revela falhas na distribuição e na educação para o consumo.\n\nEm primeiro lugar, parte da produção se perde por falhas de transporte e de armazenamento. Além disso, o descarte doméstico e comercial ocorre por hábitos de consumo pouco conscientes. Dessa forma, enquanto muitos alimentos vão ao lixo, famílias vulneráveis têm o direito humano à alimentação violado.\n\nPortanto, o Governo Federal deve incentivar bancos de alimentos e a doação de excedentes, por meio de benefícios fiscais, a fim de levar comida a quem precisa. Ademais, as escolas devem promover campanhas de aproveitamento integral dos alimentos, com oficinas culinárias, de modo que as famílias aprendam a reduzir o desperdício."
+},
+{
+"id": "red-dis-08",
+"g": "dis",
+"tit": "Inclusão de pessoas com deficiência",
+"tema": "Caminhos para ampliar a inclusão de pessoas com deficiência no mercado de trabalho",
+"cmd": "Com base nos textos motivadores e em seus conhecimentos, redija um texto dissertativo-argumentativo sobre o tema, com proposta de intervenção que respeite os direitos humanos.",
+"mot": [
+"A lei de cotas obriga empresas a contratar pessoas com deficiência, mas muitas vagas continuam sem preenchimento.",
+"Barreiras de acessibilidade e preconceito dificultam a permanência dessas pessoas no emprego."
+],
+"chaves": [
+"deficien",
+"inclus",
+"trabalho",
+"cota",
+"acessib",
+"preconceito",
+"empresa",
+"emprego",
+"capacit",
+"barreira"
+],
+"modelo": "A Constituição Federal de 1988 estabelece a igualdade como direito de todos. Entretanto, a baixa presença de pessoas com deficiência no mercado de trabalho mostra que a inclusão ainda é um desafio no Brasil.\n\nNesse contexto, o preconceito e a falta de acessibilidade são entraves centrais. Muitas empresas veem a contratação apenas como cumprimento de cota, sem adaptar o ambiente nem capacitar as equipes. Consequentemente, esses trabalhadores enfrentam dificuldades de permanência e de crescimento, o que perpetua a exclusão.\n\nPortanto, o Ministério do Trabalho deve fiscalizar o cumprimento da lei de cotas e oferecer incentivos às empresas que promovam acessibilidade, por meio de selos e de benefícios fiscais. Além disso, as escolas e as empresas precisam realizar campanhas de conscientização, a fim de combater o preconceito e valorizar as capacidades de cada pessoa."
+}
+]

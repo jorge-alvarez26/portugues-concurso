@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Português de Concurso</title>
-<meta name="description" content="Resumos, questões comentadas, simulados e caderno de erros de Língua Portuguesa para concursos.">
+<meta name="description" content="Resumos, questões comentadas, simulados, caderno de erros e redação com correção (base ENEM) de Língua Portuguesa para concursos.">
 <meta name="theme-color" content="#1F4FD8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -119,8 +119,8 @@ select,input{font-size:16px}
 @media (max-width:700px){
   body{font-size:16px}
   header .bar{padding-block:10px}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:visible}
-  nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px 7px;min-height:58px;border-bottom:0;border-top:3px solid transparent;font-size:11px;font-weight:600}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:visible}
+  nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px 7px;min-height:58px;border-bottom:0;border-top:3px solid transparent;font-size:10.5px;font-weight:600}
   nav a svg{display:block}
   nav a[aria-current="page"]{border-top-color:var(--pen);color:var(--pen)}
   main{padding-block:16px calc(92px + env(safe-area-inset-bottom,0px));gap:14px}
@@ -142,10 +142,18 @@ select,input{font-size:16px}
   .actions .btn{flex:1}
   .actions #q-quit{flex:0 0 auto}
 }
+/* ---------- redação ---------- */
+.rtxt{width:100%;font:17px/1.6 var(--f-text);padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical;min-height:260px}
+.rtxt:focus{outline:2px solid var(--pen);outline-offset:1px}
+.rtext{font:16px/1.7 var(--f-text);overflow-wrap:anywhere}
+.rmk{background:var(--bad-soft);color:var(--fg);border-bottom:2px solid var(--bad);border-radius:2px;padding:0 1px}
+.rc{padding-block:4px}
+.rai{font-size:14px;line-height:1.6;background:var(--pen-soft);border-radius:8px;padding:12px;overflow-wrap:anywhere}
+details>summary{list-style:revert}
 </style>
-
 </head>
 <body>
+
 <header>
   <div class="wrap">
     <div class="bar"><div class="brand"><span>Português</span> de Concurso</div><div class="sync" id="sync"></div></div>
@@ -155,6 +163,7 @@ select,input{font-size:16px}
       <a href="#treino" data-v="treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg><span>Treinar</span></a>
       <a href="#simulado" data-v="simulado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Simulado</span></a>
       <a href="#erros" data-v="erros"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Erros</span></a>
+      <a href="#redacao" data-v="redacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4M12 20h8"/></svg><span>Redação</span></a>
     </nav>
   </div>
 </header>
@@ -166,11 +175,11 @@ select,input{font-size:16px}
 var $=function(s,e){return (e||document).querySelector(s)};
 var TOPICS=[],QS=[],QBY={},TBY={};
 var KEY='pt-concursos-v1';
-var S={a:{},sims:[],st:{},d:{},u:0};
+var S={a:{},sims:[],st:{},d:{},u:0,red:{dr:{},h:{}}};
 var VIEW='inicio', SESS=null, STUDY=null, CFG={tops:[],tipo:'todas',n:10,so:false};
 
 /* ---------- persistência ---------- */
-function loadLocal(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.a)S=Object.assign({a:{},sims:[],st:{},d:{},u:0},o)}}catch(e){}}
+function loadLocal(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.a)S=Object.assign({a:{},sims:[],st:{},d:{},u:0,red:{dr:{},h:{}}},o)}}catch(e){}}
 var saveT=null, db=null, dref=null, writing=false, dirty=false;
 function save(){
   S.u=Date.now();
@@ -195,7 +204,7 @@ function initDb(){
       var t=new Promise(function(_,rej){setTimeout(function(){rej(0)},10000)});
       return Promise.race([dref.get(),t]).then(function(snap){
         var dt=snap.exists&&snap.data();
-        if(dt&&dt.state&&dt.state.u>S.u){S=Object.assign({a:{},sims:[],st:{},d:{},u:0},dt.state);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+        if(dt&&dt.state&&dt.state.u>S.u){S=Object.assign({a:{},sims:[],st:{},d:{},u:0,red:{dr:{},h:{}}},dt.state);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
         else if(S.u>0){flush()}
         setSync('Progresso salvo na sua conta');
       });
@@ -223,7 +232,7 @@ function isOk(q,r){return q.tipo==='ce'?r===q.gab:r===q.gab}
 /* ---------- roteamento ---------- */
 function route(){
   var h=(location.hash||'#inicio').slice(1);
-  if(['inicio','estudar','treino','simulado','erros'].indexOf(h)<0)h='inicio';
+  if(['inicio','estudar','treino','simulado','erros','redacao'].indexOf(h)<0)h='inicio';
   if(h!==VIEW){VIEW=h;SESS=null;STUDY=null}
   render();window.scrollTo(0,0);
 }
@@ -239,6 +248,7 @@ function render(){
   else if(VIEW==='estudar')app.innerHTML=STUDY?studyHTML():studyListHTML();
   else if(VIEW==='treino')app.innerHTML=trainHTML();
   else if(VIEW==='simulado')app.innerHTML=simHTML();
+  else if(VIEW==='redacao'){app.innerHTML=redHTML();bindRed();return}
   else app.innerHTML=errorsHTML();
   bindView();
 }
@@ -427,11 +437,422 @@ document.addEventListener('click',function(ev){
   else{render()}
 });
 
+/* ---------- Redação: propostas, correção automática (base ENEM) e IA opcional ---------- */
+var RED=[],RBY={},RF={g:'all',id:null,txt:'',res:null,ai:null,aiBusy:false};
+var GEN={dis:'Dissertativo-argumentativo (ENEM)',art:'Artigo de opinião',car:'Carta (aberta/leitor)',cro:'Crônica',con:'Conto',poe:'Poema',res:'Resenha crítica',not:'Notícia',edi:'Editorial',dsc:'Discurso',ema:'E-mail formal',rel:'Relato pessoal',ofi:'Ofício',rec:'Carta de reclamação',dvc:'Divulgação científica',fab:'Fábula'};
+var MAXC=1200;
+var INFORMAL={cro:1,con:1,poe:1,fab:1,rel:1,dsc:1};
+var ARGG={dis:1,art:1,edi:1,dvc:1};
+function eh(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function nrm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+var LT='A-Za-zÀ-ÿ0-9_';
+function findAll(text,src,flags){
+  var re=new RegExp('(^|[^'+LT+'])('+src+')(?=$|[^'+LT+'])',(flags==='cs'?'g':(flags||'')+'gi')),m,out=[];
+  while((m=re.exec(text))){out.push({i:m.index+m[1].length,len:m[2].length,t:m[2]});if(m[0].length===0)re.lastIndex++;re.lastIndex=Math.max(re.lastIndex,m.index+m[1].length+m[2].length)}
+  return out;
+}
+var ACC={voce:'você',tambem:'também',nao:'não',entao:'então',porem:'porém',alem:'além',apos:'após',atraves:'através',saude:'saúde',ninguem:'ninguém',possivel:'possível',impossivel:'impossível',necessario:'necessário',publico:'público',historia:'história',politica:'política',proprio:'próprio',tres:'três',unico:'único',ultimo:'último',numero:'número',dificil:'difícil',facil:'fácil',util:'útil',basico:'básico',economico:'econômico',economia:'economia',pais:'país',ja:'já',sao:'são',mae:'mãe',ate:'até',ha:'há',so:'só',esta:'está',ideia:'ideia',tecnico:'técnico',medico:'médico',agencia:'agência',familia:'família',experiencia:'experiência',consciencia:'consciência',importancia:'importância',violencia:'violência',sociedade:'sociedade',ambito:'âmbito',proximo:'próximo',orgao:'órgão',orgaos:'órgãos',maos:'mãos',cidadao:'cidadão',cidadaos:'cidadãos',pratica:'prática',academico:'acadêmico',criterio:'critério',periodo:'período',pessoas:'pessoas',paises:'países',indice:'índice',obvio:'óbvio'};
+/* palavras que existem sem acento e por isso NÃO devem ser marcadas */
+var ACC_SKIP={pais:1,ja:0,ate:1,ha:1,so:1,esta:1,sao:1,mae:0,numero:1,publico:1,pratica:1,politica:0,tecnico:0,medico:0,economia:1,ideia:1,sociedade:1,pessoas:1,maos:0};
+var RULES=[
+ {re:'a\\s+n[ií]vel\\s+de',cat:'Vício de linguagem',msg:'"a nível de" é expressão a evitar; prefira "em nível de", "quanto a" ou reescreva.',fix:'em nível de'},
+ {re:'afim\\s+de',cat:'Ortografia',msg:'Locução finalidade se escreve separada.',fix:'a fim de'},
+ {re:'houveram',cat:'Concordância verbal',msg:'"Haver" no sentido de existir/ocorrer é impessoal: fica no singular.',fix:'houve'},
+ {re:'(?:devem|podem|v[aã]o|iam|poderiam|deveriam)\\s+haver',cat:'Concordância verbal',msg:'Verbo auxiliar de "haver" impessoal fica no singular (deve haver, pode haver).',fix:'deve/pode haver'},
+ {re:'fazem\\s+\\S+\\s+(?:anos|meses|dias|horas|semanas)',cat:'Concordância verbal',msg:'"Fazer" indicando tempo decorrido é impessoal: faz.',fix:'faz ...'},
+ {re:'h[aá]\\s+\\S+\\s+(?:anos|meses|dias|s[eé]culos|d[eé]cadas|semanas)\\s+atr[aá]s',cat:'Vício de linguagem',msg:'Pleonasmo: "há" já indica tempo passado; evite "atrás".',fix:'retire "atrás"'},
+ {re:'(?:subir\\s+para\\s+cima|descer\\s+para\\s+baixo|entrar\\s+para\\s+dentro|sair\\s+para\\s+fora|elo\\s+de\\s+liga[cç][aã]o|encarar\\s+de\\s+frente|h[aá]bito\\s+costumeiro|habitat\\s+natural|surpresa\\s+inesperada|monop[oó]lio\\s+exclusivo)',cat:'Vício de linguagem',msg:'Pleonasmo vicioso (repetição desnecessária de ideia).'},
+ {re:'assist(?:ir|i|e|em|iu|iram|imos|ia|iam)\\s+(?:o|os|a|as)',cat:'Regência verbal',msg:'"Assistir" no sentido de ver exige a preposição "a" (assistir ao filme, às aulas).'},
+ {re:'obedec(?:er|e|em|eu|eram|emos)\\s+(?:o|os|a|as)',cat:'Regência verbal',msg:'"Obedecer" exige "a" (obedecer às regras).'},
+ {re:'respond(?:er|e|em|eu|eram)\\s+(?:o|os)',cat:'Regência verbal',msg:'"Responder" exige "a" (responder ao ofício).'},
+ {re:'impli(?:car|ca|cam|cou|caram)\\s+em',cat:'Regência verbal',msg:'"Implicar" no sentido de acarretar é transitivo direto (implica custos).'},
+ {re:'cheg(?:ar|a|am|ou|aram|amos|ava|avam|ue|uem)\\s+(?:em|no|na|nos|nas)',cat:'Regência verbal',msg:'"Chegar" pede "a" (chegar ao local, a São Paulo).'},
+ {re:'(?:vou|vai|vamos|v[aã]o|foi|fui|foram|ir|ia|iam)\\s+(?:no|na|nos|nas)',cat:'Regência verbal',msg:'Com verbos de movimento, a norma-padrão usa "a/para": ir ao mercado.'},
+ {re:'namor(?:ar|a|am|ou|aram)\\s+com',cat:'Regência verbal',msg:'"Namorar" é transitivo direto (namorar alguém).'},
+ {re:'prefer\\w*\\s+[^.;!?]{1,40}?\\s+do\\s+que',cat:'Regência verbal',msg:'"Preferir" pede "a": prefiro X a Y (sem "do que").'},
+ {re:'a\\s+medida\\s+que',cat:'Crase',msg:'Locução conjuntiva feminina: "à medida que".',fix:'à medida que'},
+ {re:'[àa]\\s+fim\\s+de',cat:'Crase',msg:'Sem crase: "a fim de".',fix:'a fim de',chk:function(t){return /^à/i.test(t)}},
+ {re:'[àa]\\s+partir\\s+de',cat:'Crase',msg:'Antes de verbo/expressão "a partir de" não há crase.',fix:'a partir de',chk:function(t){return /^à/i.test(t)}},
+ {re:'à\\s+(?:ele|ela|eles|elas|isso|isto|esse|essa|esses|essas|este|esta|aquele|aquela|voc[eê]s?|quem|qual|cada|todos?|toda|algu[eé]m|muitos|muitas|v[aá]rios|v[aá]rias|diversos)',cat:'Crase',msg:'Não há crase antes de pronome, de palavra masculina ou de termo sem artigo feminino.'},
+ {re:'à\\s+(?:fazer|ser|ter|ir|dar|ver|cumprir|realizar|combater|reduzir|garantir|promover|ampliar|resolver|enfrentar|viver|pensar)',cat:'Crase',msg:'Não ocorre crase antes de verbo.'},
+ {re:'as\\s+vezes',cat:'Crase',msg:'Locução adverbial feminina: "às vezes".',fix:'às vezes'},
+ {re:'(?:jovens|pessoas|alunos|brasileiros|cidad[aã]os|governantes|empresas|fam[ií]lias|escolas|estudantes|mulheres|homens|crian[cç]as|eles|elas|professores|trabalhadores|idosos)\\s+(?:tem|vem|mantem|contem)',cat:'Concordância verbal',msg:'Sujeito plural: usa-se acento circunflexo (têm, vêm, mantêm).'},
+ {re:'(?:a\\s+gente|pra|pro|t[aá]|n[eé]|vc|vcs|tb|tbm|blz|mano|cara|tipo|bagulho|rol[eê]|massa|top)',cat:'Registro',msg:'Linguagem informal/coloquial: em textos formais, use a norma-padrão.',reg:1},
+ {re:'(?:coisa|coisas)',cat:'Vocabulário',msg:'Palavra vaga: troque por termo mais preciso (fato, situação, problema, aspecto...).',reg:1}
+];
+var FIXW={impecilho:'empecilho',excessao:'exceção',priveligio:'privilégio',previlegio:'privilégio',pesquiza:'pesquisa',analizar:'analisar',paralizar:'paralisar',enchergar:'enxergar',exitar:'hesitar',concerteza:'com certeza',derrepente:'de repente',porisso:'por isso',apartir:'a partir',infelismente:'infelizmente',menas:'menos',conciencia:'consciência',pretenssao:'pretensão',pretencao:'pretensão',asim:'assim',beneficiente:'beneficente',obsecado:'obcecado',ancioso:'ansioso',mortandela:'mortadela',estrupo:'estupro',inclusise:'inclusive',interesar:'interessar',trousse:'trouxe',obtivemos:'obtivemos',seje:'seja',esteje:'esteja',hajam:'hajam',mim_fazer:'para eu fazer'};
+var CONN_START='Portanto|Al[eé]m\\s+disso|Ademais|Dessa\\s+forma|Dessa\\s+maneira|Desse\\s+modo|Nesse\\s+sentido|Nesse\\s+contexto|Em\\s+primeiro\\s+lugar|Em\\s+segundo\\s+lugar|Por\\s+fim|Contudo|Entretanto|Todavia|Paralelamente|Primeiramente|Por\\s+outro\\s+lado|No\\s+entanto|Consequentemente|Em\\s+suma|Enfim|Pois\\s+bem|Dessarte|Ainda\\s+assim|Por\\s+isso';
+var CONNS=['portanto','alem disso','ademais','dessa forma','dessa maneira','desse modo','nesse sentido','nesse contexto','em primeiro lugar','em segundo lugar','por fim','contudo','entretanto','todavia','no entanto','paralelamente','primeiramente','por outro lado','consequentemente','em suma','enfim','dessarte','ainda assim','por isso','pois','porque','uma vez que','visto que','ja que','embora','apesar de','mesmo que','porem','assim','logo','sobretudo','sendo assim','dado que','por conseguinte','alem de','ou seja','isto e','por exemplo','a fim de','com o objetivo de','de modo que','para que','por meio de','mediante','quando','enquanto','depois','antes','entao','mas','e','tambem','afinal','nao obstante','no entanto','diante disso','diante do exposto','assim sendo'];
+function analyze(text,P){
+  var raw=text.replace(/\r/g,'');
+  var issues=[];
+  function add(i,len,cat,msg,fix){issues.push({i:i,len:len,cat:cat,msg:msg,fix:fix||''})}
+  var inf=!!INFORMAL[P.g];
+  /* acentuação / ortografia */
+  var accKeys=Object.keys(ACC).filter(function(k){return !ACC_SKIP[k]&&ACC[k]!==k&&nrm(ACC[k])===k});
+  findAll(raw,'(?:'+accKeys.join('|')+')').forEach(function(m){
+    var k=nrm(m.t);if(m.t!==ACC[k]&&m.t.toLowerCase()===k)add(m.i,m.len,'Acentuação','Falta acento gráfico.',ACC[k])});
+  findAll(raw,'[a-z]{3,}(?:cao|coes)').forEach(function(m){add(m.i,m.len,'Acentuação','Terminação "-ção/-ções" exige til e cedilha.',m.t.replace(/coes$/i,'ções').replace(/cao$/i,'ção'))});
+  findAll(raw,'[a-z]{3,}(?:ssao|soes)').forEach(function(m){if(/(?:ssao|soes)$/i.test(m.t)&&!/^(?:oi|ca|ma|pa|ra|ro|la|bi|ti|dis|per|pre|ad)soes$/i.test(m.t))add(m.i,m.len,'Acentuação','Provável falta de til/acento (terminação "-são/-sões").',m.t.replace(/soes$/i,'sões').replace(/ssao$/i,'ssão'))});
+  findAll(raw,'(?:'+Object.keys(FIXW).filter(function(k){return k.indexOf('_')<0&&FIXW[k]!==k&&k!=='obtivemos'&&k!=='trousse'}).join('|')+')').forEach(function(m){add(m.i,m.len,'Ortografia','Grafia incorreta.',FIXW[m.t.toLowerCase()])});
+  RULES.forEach(function(r){
+    if(r.reg&&inf)return;
+    findAll(raw,r.re).forEach(function(m){if(r.chk&&!r.chk(m.t))return;add(m.i,m.len,r.cat,r.msg,r.fix)});
+  });
+  /* concordância nominal simples */
+  var STOP='que|para|por|de|em|com|sem|at[eé]|como|mais|menos|j[aá]|n[aã]o|se|e|ou|quando|onde|pois|entre|sob|sobre|mas|s[aã]o|foram|eram|t[eê]m|v[eê]m|est[aã]o|ao|aos|[aà]s|[aà]|dos|das|nas|nos|do|da|no|na|tamb[eé]m|ainda|sempre|nunca|quase|muito|pouco|bem|mal|ali|aqui|l[aá]|assim|ent[aã]o|cada|outra|outro|outros|outras|essa|esse|essas|esses|desse|dessa|desses|dessas|nesse|nessa|nesses|nessas|aquele|aquela|aqueles|aquelas|meu|minha|nosso|nossa|seu|sua|todos|todas|todo|toda|v[aá]rios|v[aá]rias|muitos|muitas|alguns|algumas|diversos|diversas|quais|cujos|cujas|tais|primeiros|segundos|principais|demais|ambos|ambas|menos|mais|numa|num|uma|um|uns|umas';
+  findAll(raw,'(?:as|essas|aquelas|muitas|v[aá]rias|outras|todas|suas|nossas|minhas|os|esses|aqueles|muitos|v[aá]rios|outros|todos|seus|nossos|meus)\\s+[a-zà-ú]{4,}').forEach(function(m){
+    var w=m.t.split(/\s+/)[1];var lw=w.toLowerCase();
+    if(new RegExp('^(?:'+STOP+')$','i').test(w))return;
+    if(/[sxz]$/.test(lw)||/(?:ão|am|em|ou|ar|er|ir|ia|ava|eu|iu)$/.test(lw)&&!/(?:mulher|ordem|ações?)$/.test(lw))return;
+    if(/(?:ei|ai|oi|ui)$/.test(lw))return;
+    add(m.i,m.len,'Concordância nominal','Possível falta de concordância no plural ("'+w+'" deveria estar no plural?).');
+  });
+  /* pontuação e formatação */
+  var re,m;
+  re=/ {2,}/g;while((m=re.exec(raw)))add(m.index,m[0].length,'Formatação','Espaço duplo.',' ');
+  re=/[A-Za-zÀ-ÿ0-9] +[,;:!?](?![.])/g;while((m=re.exec(raw)))add(m.index+1,m[0].length-1,'Pontuação','Não há espaço antes de vírgula, ponto e vírgula, dois-pontos, ! ou ?.');
+  re=/[a-zà-ú0-9][,;:](?=[A-Za-zÀ-ú])/g;while((m=re.exec(raw))){if(/\d,\d/.test(raw.substr(m.index,3)))continue;add(m.index,2,'Pontuação','Falta espaço depois do sinal de pontuação.')}
+  re=/[a-zà-ú]{2,}[.!?](?=[A-ZÀ-Ú])/g;while((m=re.exec(raw)))add(m.index,m[0].length,'Pontuação','Falta espaço depois do ponto final.');
+  re=/[.!?]\s+(?=[a-zà-ú])/g;while((m=re.exec(raw))){var pre=raw.slice(Math.max(0,m.index-4),m.index);if(/\b(?:sr|sra|dr|dra|etc|prof|art|nº|n°)$/i.test(pre))continue;if(/\.\.$/.test(raw.slice(m.index-1,m.index+1)))continue;var s=m.index+m[0].length;add(s,1,'Maiúscula','Início de frase deve ter letra maiúscula.',raw.charAt(s).toUpperCase())}
+  re=/(^|\n)\s*([a-zà-ú])/g;while((m=re.exec(raw))){var p0=m.index+m[0].length-1;if(!(P.g==='poe'))add(p0,1,'Maiúscula','Início de parágrafo deve ter letra maiúscula.',raw.charAt(p0).toUpperCase())}
+  findAll(raw,'([A-Za-zÀ-ÿ]+)\\s+\\1').forEach(function(x){var w=x.t.split(/\s+/)[0];if(/^(?:que|nos|s[eé]|ss|rr|ha|ah|blá|tchau|bem|muito|pouco)$/i.test(w))return;add(x.i,x.len,'Repetição','Palavra repetida seguida.',w)});
+  re=/(?:\.{3,}|[!?]{2,})/g;if(!inf)while((m=re.exec(raw)))add(m.index,m[0].length,'Registro','Evite reticências ou sinais repetidos em textos formais.');
+  findAll(raw,'[A-ZÀ-Ú]{6,}','cs').forEach(function(x){if(P.g!=='ofi'&&P.g!=='ema')add(x.i,x.len,'Formatação','Evite palavras todas em maiúsculas.')});
+  re=new RegExp('(?:^|[.!?]\\s+|\\n)((?:'+CONN_START+'))(?=\\s+[a-zà-úA-Z])','g');
+  while((m=re.exec(raw))){var s2=m.index+m[0].length-m[1].length;add(s2,m[1].length,'Pontuação','Conectivo no início da frase deve ser seguido de vírgula.',m[1]+',')}
+  re=/([A-Za-zà-ú])\s+(mas|por[eé]m|contudo|todavia|entretanto)\s+(?!tamb[eé]m)/gi;
+  while((m=re.exec(raw))){var s3=m.index+1;if(/^\s*[a-zà-ú]/.test(raw.slice(s3,s3+2))||true){add(m.index+m[0].indexOf(m[2]),m[2].length,'Pontuação','Conjunção adversativa no meio da frase deve vir precedida de vírgula (ou ponto e vírgula).',', '+m[2])}}
+  /* inícios e finais */
+  var tt=raw.trim();
+  if(tt&&P.g!=='poe'&&!/[.!?”"…)]$/.test(tt)&&!(P.g==='car'||P.g==='ema'||P.g==='ofi'||P.g==='rec')){add(Math.max(0,raw.lastIndexOf(tt.slice(-1))),1,'Pontuação','O texto termina sem pontuação final.')}
+  /* remove sobreposições */
+  issues.sort(function(a,b){return a.i-b.i||b.len-a.len});
+  var out=[],end=-1;issues.forEach(function(x){if(x.i>=end){out.push(x);end=x.i+Math.max(x.len,1)}});
+  return out;
+}
+function paras(text){return text.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean)}
+function ngrams(s,n){var w=nrm(s).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean),o={},c=0;for(var i=0;i+n<=w.length;i++){o[w.slice(i,i+n).join(' ')]=1;c++}return{set:o,n:c}}
+function band(sc,arr){return sc>=160?arr[0]:sc>=80?arr[1]:arr[2]}
+function snap(v){var x=Math.round(v/40)*40;return Math.max(0,Math.min(200,x))}
+var NIVEL={
+ c1:['Bom domínio da norma-padrão, com poucos desvios.','Domínio mediano: há desvios que ainda comprometem a fluência.','Muitos desvios de ortografia, acentuação, concordância ou pontuação.'],
+ c2:['Tema bem abordado, com estrutura própria do gênero e repertório.','Tema abordado, mas com estrutura do gênero ou repertório incompletos.','Tangência ao tema ou estrutura do gênero pouco reconhecível.'],
+ c3:['Projeto de texto claro, com ideias desenvolvidas e organizadas.','Ideias presentes, mas pouco desenvolvidas ou pouco encadeadas.','Ideias soltas, pouco desenvolvidas ou sem progressão.'],
+ c4:['Boa variedade de conectivos e retomadas, texto bem articulado.','Coesão mediana: poucos conectivos ou repetições excessivas.','Pouca articulação entre frases e parágrafos.'],
+ c5:['Proposta completa (agente, ação, meio, finalidade e detalhamento).','Proposta parcial: faltam elementos.','Proposta ausente, vaga ou que fere direitos humanos.']
+};
+var ND={dis:['Dissertativo-argumentativo: nota ENEM.']};
+/* verificações por gênero: c = qual competência alimenta (c2 estrutura do gênero; c5 fechamento/propósito) */
+function G(re){return function(x){return re.test(x.n)}}
+var CHECK={
+ dis:[
+  {l:'Pelo menos 3 parágrafos (introdução, desenvolvimento e conclusão)',c:'c2',t:function(x){return x.ps.length>=3},d:'Organize em introdução, 1 ou 2 parágrafos de desenvolvimento e conclusão.'},
+  {l:'Tese/posicionamento já na introdução, ligada ao tema',c:'c2',t:function(x){return x.ps.length>0&&x.hitsIn(x.ps[0])>=1},d:'Apresente o tema e seu ponto de vista no 1º parágrafo.'},
+  {l:'Repertório sociocultural (autor, obra, lei, dado, fato histórico)',c:'c2',t:function(x){return /segundo|de acordo com|conforme|constituicao|estatuto|lei |declaracao|codigo|filosof|sociolog|pensador|escritor|historiador|obra|livro|filme|pesquisa|ibge|onu|oms|unesco|dados|estudo|cientista/.test(x.n)||/[“"][^”"]{4,}[”"]/.test(x.text)},d:'Cite um autor, obra, lei ou fato pertinente ao tema (verifique se é real e correto).'},
+  {l:'Linguagem impessoal (sem "eu acho", "você")',c:'c2',t:function(x){return !/\beu\b|\bacho que\b|\bvoce\b|\bna minha opiniao\b|\bpenso que\b/.test(x.n)},d:'Evite 1ª pessoa e interpelação ao leitor na dissertação.'},
+  {l:'Conclusão com marcador conclusivo (portanto, assim, logo...)',c:'c2',t:function(x){return x.ps.length>0&&/portanto|assim|logo|dessa forma|em suma|por fim|diante|conclui|enfim|dessarte/.test(nrm(x.last))},d:'Inicie o último parágrafo com um conectivo conclusivo.'}
+ ],
+ art:[
+  {l:'Título (linha curta no início, sem ponto final)',c:'c2',t:function(x){var f=x.ps[0]||'';return x.ps.length>1&&f.length<=90&&!/\.$/.test(f)},d:'Escreva um título breve na primeira linha.'},
+  {l:'Posicionamento explícito do autor',c:'c2',t:G(/defendo|considero|acredito|penso|opino|na minha opiniao|e necessario|e preciso|deve|devem|nao ha|equivoc|necessari/),d:'Deixe claro seu ponto de vista (defendo, considero...).'},
+  {l:'Argumentos desenvolvidos (causa, exemplo, dado)',c:'c2',t:function(x){return x.arg>=2},d:'Sustente a opinião com pelo menos dois argumentos.'},
+  {l:'Reconhece o ponto de vista contrário e responde a ele',c:'c5',t:G(/por outro lado|no entanto|contudo|ha quem|alguns|embora|todavia|entretanto|mas/),d:'Cite a posição contrária e rebata-a.'},
+  {l:'Fecho que retoma a posição',c:'c5',t:function(x){return /portanto|conclui|assim|afinal|logo|em suma|por isso/.test(nrm(x.last))},d:'Termine retomando sua posição.'}
+ ],
+ car:[
+  {l:'Local/data ou identificação inicial',c:'c2',t:G(/\d{4}|\bde (janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b|senhor editor|prefeit/),d:'Inclua local/data ou vocativo ao destinatário.'},
+  {l:'Saudação/vocativo ao destinatário',c:'c2',t:G(/prezad|senhor|senhora|caro|cara|excelentissim|ilustrissim|querid/),d:'Comece com saudação (Prezada Prefeita, Senhor Editor).'},
+  {l:'Exposição do problema com argumentos',c:'c2',t:function(x){return x.arg>=1&&x.w>=60},d:'Explique o problema e dê razões.'},
+  {l:'Solicitação/proposta clara',c:'c5',t:G(/solicit|peco|pedimos|pedido|requer|exijo|e urgente|e necessario|e preciso|deve|devem|cabe/),d:'Faça um pedido objetivo (solicito que...).'},
+  {l:'Despedida e assinatura',c:'c5',t:G(/atenciosamente|respeitosamente|cordialmente|agradec|certos de|saudacoes|cordiais/),d:'Feche com despedida (Respeitosamente,) e assinatura.'}
+ ],
+ cro:[
+  {l:'Cena do cotidiano com narrador',c:'c2',t:function(x){return x.past>=3},d:'Narre um episódio cotidiano, em geral no passado.'},
+  {l:'Pelo menos 2 parágrafos',c:'c2',t:function(x){return x.ps.length>=2},d:'Organize a cena em parágrafos.'},
+  {l:'Marcas de tempo ou espaço',c:'c2',t:G(/sabado|domingo|segunda|terca|quarta|quinta|sexta|noite|manha|tarde|certo dia|ontem|naquele|naquela|hoje|na hora|depois|de repente/),d:'Situe o fato no tempo e no espaço.'},
+  {l:'Tom leve/reflexivo (humor, ironia ou reflexão)',c:'c5',t:G(/descobri|percebi|aprendi|lembrei|talvez|afinal|no fundo|riram|sorri|ri\b|ironia|pensei|ficou claro/),d:'Termine com uma reflexão ou tom bem-humorado.'},
+  {l:'Uso de discurso direto ou diálogo (opcional)',c:'c5',t:function(x){return /—|“|"|:\s*$/m.test(x.text)},d:'Um breve diálogo dá vida à crônica.'}
+ ],
+ con:[
+  {l:'Narrativa no passado com personagens',c:'c2',t:function(x){return x.past>=5},d:'Use verbos no pretérito e apresente personagens.'},
+  {l:'Tempo e espaço definidos',c:'c2',t:G(/certo dia|um dia|havia|numa|na manha|naquela|durante|semana|anos|quando|de repente/),d:'Defina quando e onde a história se passa.'},
+  {l:'Conflito/complicação',c:'c2',t:G(/mas|porem|de repente|secou|perdeu|descobriu|problema|medo|dor|chorou|gritou|sumiu|doente|ameaca|nao havia|ninguem/),d:'Inclua um conflito que mova a história.'},
+  {l:'Desfecho claro',c:'c5',t:function(x){return x.ps.length>=2&&x.last.length>=60},d:'Feche com um desfecho (resolução do conflito).'},
+  {l:'Uso de diálogo ou fala de personagem',c:'c5',t:function(x){return /—|“|"/.test(x.text)},d:'Insira falas de personagens (travessão ou aspas).'}
+ ],
+ poe:[
+  {l:'Organizado em versos (linhas curtas)',c:'c2',t:function(x){return x.lines.length>=6&&x.avgLine<=70},d:'Escreva em versos, quebrando as linhas.'},
+  {l:'Estrofes separadas por linha em branco',c:'c2',t:function(x){return /\n\s*\n/.test(x.text)},d:'Separe as estrofes com uma linha em branco.'},
+  {l:'Linguagem figurada (metáfora, comparação, personificação)',c:'c5',t:G(/\bcomo\b|\be um|\be uma|sao ilha|sao ponte|e rio|\bmar de\b|\brio\b|\blua\b|\bsol\b|\bsonho|\bponte\b|\bilha/),d:'Use metáforas ou comparações.'},
+  {l:'Ligação ao tema',c:'c5',t:function(x){return x.hits>=2},d:'Use palavras que remetam ao tema.'}
+ ],
+ res:[
+  {l:'Título e identificação da obra analisada',c:'c2',t:function(x){return /[“"][^”"]{2,}[”"]/.test(x.text)||x.ps[0]&&x.ps[0].length<=100},d:'Informe o título (entre aspas) e dados da obra.'},
+  {l:'Resumo breve sem revelar o final',c:'c2',t:G(/conta|narra|retrata|acompanha|mostra|apresenta|trata de|aborda/),d:'Resuma o enredo/tema (conta, retrata...).'},
+  {l:'Análise de aspectos (direção, roteiro, atuação, linguagem...)',c:'c2',t:G(/direcao|roteiro|atuacao|linguagem|personagem|ritmo|estilo|narrativa|fotografia|trilha|enredo|autor/),d:'Analise pelo menos um aspecto da obra.'},
+  {l:'Avaliação fundamentada (pontos fortes e fracos)',c:'c5',t:G(/porem|contudo|no entanto|ainda assim|qualidade|ponto forte|fraqueza|falha|acerto|merito|destaque|principal/),d:'Aponte qualidades e limitações.'},
+  {l:'Recomendação ao leitor',c:'c5',t:G(/recomend|indico|vale a pena|nao recomendo|merece|necessaria/),d:'Conclua indicando (ou não) a obra.'}
+ ],
+ not:[
+  {l:'Título (manchete) objetivo',c:'c2',t:function(x){var f=x.ps[0]||'';return x.ps.length>1&&f.length<=110&&!/\.$/.test(f)},d:'Escreva uma manchete curta.'},
+  {l:'Lide: quem, o quê, quando, onde (1º parágrafo)',c:'c2',t:function(x){var p=nrm(x.ps[1]||x.ps[0]||'');return /neste|nesta|hoje|ontem|amanha|segunda|terca|quarta|quinta|sexta|sabado|domingo|\d{1,2}h|em \d{1,2}/.test(p)},d:'O primeiro parágrafo deve responder quem, o quê, quando e onde.'},
+  {l:'Linguagem impessoal e objetiva (sem opinião)',c:'c2',t:function(x){return !/\beu\b|\bacho\b|\bcreio\b|\bminha\b|\bmeu\b|\bnos\b/.test(x.n)},d:'Sem 1ª pessoa nem opinião.'},
+  {l:'Fonte/fala atribuída ("segundo...", "de acordo com...")',c:'c5',t:G(/segundo|de acordo com|conforme|afirmou|disse|informou|explicou|declarou/),d:'Atribua informações a uma fonte.'},
+  {l:'Informações de serviço ou desdobramento',c:'c5',t:function(x){return x.ps.length>=3},d:'Complete com detalhes e serviço.'}
+ ],
+ edi:[
+  {l:'Título',c:'c2',t:function(x){var f=x.ps[0]||'';return x.ps.length>1&&f.length<=90&&!/\.$/.test(f)},d:'Dê um título ao editorial.'},
+  {l:'Linguagem formal e impessoal',c:'c2',t:function(x){return !/\beu\b|\bacho\b|\bvoce\b|\bmeu\b|\bminha\b/.test(x.n)},d:'Use 3ª pessoa ou "este jornal".'},
+  {l:'Argumentos sobre o tema',c:'c2',t:function(x){return x.arg>=2},d:'Apresente ao menos dois argumentos.'},
+  {l:'Posicionamento institucional',c:'c5',t:G(/este jornal|defende|e preciso|cabe|devem|deve|e necessario|e urgente|urge/),d:'Deixe clara a posição do veículo.'},
+  {l:'Conclusão com apelo ou fecho',c:'c5',t:function(x){return /portanto|conclui|assim|afinal|logo|em suma|por isso|garantir|e preciso|deve/.test(nrm(x.last))},d:'Feche com apelo/conclusão.'}
+ ],
+ dsc:[
+  {l:'Saudação à plateia (vocativo)',c:'c2',t:G(/senhoras|senhores|queridos|prezados|caros|amigos|colegas|formandos|autoridades|familiares/),d:'Cumprimente quem ouve.'},
+  {l:'Desenvolvimento com mensagem central',c:'c2',t:function(x){return x.ps.length>=3&&x.hits>=2},d:'Desenvolva a mensagem em parágrafos.'},
+  {l:'Linguagem adequada à oralidade',c:'c2',t:G(/hoje|nos|nosso|nossa|celebramos|sabemos|lembremos|por isso|que /),d:'Use 1ª pessoa do plural e tom inspirador.'},
+  {l:'Agradecimento',c:'c5',t:G(/agradeco|agradecemos|obrigad|gratidao/),d:'Inclua agradecimentos.'},
+  {l:'Encerramento/apelo final',c:'c5',t:function(x){return /obrigad|que o futuro|que\s|vamos|lembremos|desejo/.test(nrm(x.last))},d:'Encerre com apelo ou votos.'}
+ ],
+ ema:[
+  {l:'Assunto indicado',c:'c2',t:G(/assunto\s*:/),d:'Comece com "Assunto: ...".'},
+  {l:'Saudação formal',c:'c2',t:G(/prezad|senhor|senhora|ilustrissim|caro|cara/),d:'Use "Prezado(a) ...".'},
+  {l:'Exposição do problema com contexto',c:'c2',t:function(x){return x.w>=50},d:'Explique o contexto.'},
+  {l:'Pedido objetivo',c:'c5',t:G(/solicit|peco|pedimos|gostaria|requer|poderia|favor/),d:'Faça um pedido claro.'},
+  {l:'Despedida e assinatura',c:'c5',t:G(/atenciosamente|cordialmente|respeitosamente|agradec/),d:'Despeça-se com formalidade e assine.'}
+ ],
+ rel:[
+  {l:'Narrado em 1ª pessoa',c:'c2',t:G(/\beu\b|\bmeu\b|\bminha\b|\bmim\b|lembro|me |\w+ei\b|\w+amos\b/),d:'Conte em 1ª pessoa.'},
+  {l:'Sequência temporal',c:'c2',t:G(/naquele|naquela|depois|primeiro|quando|hoje|certo dia|ao fim|ao final|no inicio|a tarde|a manha|dias depois|logo/),d:'Marque o tempo (naquele dia, depois...).'},
+  {l:'Descrição de sentimentos e fatos',c:'c2',t:function(x){return x.past>=3},d:'Descreva fatos no passado e sentimentos.'},
+  {l:'Reflexão ou aprendizado final',c:'c5',t:function(x){return /aprendi|percebo|percebi|descobri|hoje|entendi|compreendi|ensinou|licao/.test(nrm(x.last))},d:'Conclua com aprendizado.'},
+  {l:'Pelo menos 2 parágrafos',c:'c5',t:function(x){return x.ps.length>=2},d:'Organize em parágrafos.'}
+ ],
+ ofi:[
+  {l:'Numeração/identificação do ofício',c:'c2',t:G(/oficio\s*n/),d:'Comece com "Ofício nº __/ano".'},
+  {l:'Data e destinatário (local, data, cargo)',c:'c2',t:G(/\d{4}/)&&G(/ao senhor|a senhora|senhor|senhora/),d:'Inclua local/data e destinatário.'},
+  {l:'Assunto',c:'c2',t:G(/assunto\s*:/),d:'Indique "Assunto: ...".'},
+  {l:'Vocativo adequado (Senhor Secretário,)',c:'c5',t:G(/senhor|senhora|vossa excelencia/),d:'Use vocativo conforme o Manual.'},
+  {l:'Fecho "Atenciosamente," e assinatura',c:'c5',t:G(/atenciosamente/),d:'Entre autoridades: "Atenciosamente,".'}
+ ],
+ rec:[
+  {l:'Identificação do cliente/protocolo',c:'c2',t:G(/cliente|protocolo|contrato|plano|pedido|numero/),d:'Informe quem é e dados do atendimento.'},
+  {l:'Descrição objetiva do problema',c:'c2',t:G(/cobranc|erro|atraso|defeito|falha|problema|cancel|nao foi|indevid/),d:'Descreva o problema com fatos.'},
+  {l:'Fundamento (direito do consumidor)',c:'c2',t:G(/codigo de defesa|consumidor|direito|lei /),d:'Cite o direito violado.'},
+  {l:'Pedido de solução com prazo',c:'c5',t:G(/solicit|peco|exijo|estorno|reembolso|prazo|\d+ dias/),d:'Peça solução e prazo.'},
+  {l:'Tom cortês e despedida',c:'c5',t:G(/atenciosamente|cordialmente|prezad|respeitosamente/),d:'Seja firme e educado.'}
+ ],
+ dvc:[
+  {l:'Título atrativo',c:'c2',t:function(x){var f=x.ps[0]||'';return x.ps.length>1&&f.length<=90&&!/\.$/.test(f)},d:'Escreva um título curto.'},
+  {l:'Explica um conceito com clareza',c:'c2',t:G(/\be como\b|ou seja|isto e|significa|consiste|chama-se|define-se|processo|funciona/),d:'Explique o conceito (é como..., ou seja...).'},
+  {l:'Base em pesquisa/especialistas',c:'c5',t:G(/pesquisa|estudo|cientist|especialista|neurociencia|segundo|indicam|evidencia|estudos/),d:'Cite pesquisa ou especialistas.'},
+  {l:'Exemplo ou analogia',c:'c5',t:G(/como se|por exemplo|exemplo|analogia|imagine|e como/),d:'Use exemplo ou comparação.'},
+  {l:'Linguagem acessível ao leitor leigo',c:'c2',t:function(x){return x.avgSent<=28},d:'Frases curtas e sem jargão.'}
+ ],
+ fab:[
+  {l:'Personagens animais',c:'c2',t:G(/raposa|lobo|coruja|leao|tartaruga|lebre|formiga|cigarra|cachorro|gato|macaco|passaro|urso|sapo|cobra|galo|rato|coelho|animal|bicho/),d:'Use animais como personagens.'},
+  {l:'Narrativa com conflito simples',c:'c2',t:function(x){return x.past>=3},d:'Conte um conflito curto no passado.'},
+  {l:'Desfecho com consequência',c:'c2',t:function(x){return x.ps.length>=2},d:'Mostre a consequência da atitude.'},
+  {l:'Moral explícita ao final',c:'c5',t:function(x){return /moral|conclusao|ensinamento/.test(nrm(x.last))},d:'Feche com "Moral: ...".'},
+  {l:'Moral ligada à ideia do tema',c:'c5',t:function(x){return x.hits>=2},d:'A moral deve ter relação com o tema.'}
+ ]
+};
+CHECK.ofi[1].t=function(x){return /\d{4}/.test(x.n)&&/senhor|senhora/.test(x.n)};
+var VICIO=/direitos humanos?/;
+var VIOL=/pena de morte|linchar|linchamento|exterminar|extermin|matar\b|castigo fisico|tortura|espancar|bater nos|eliminar os|expulsar os|esterilizar/;
+function evaluate(text,P){
+  var ctx={text:text,n:nrm(text)},ps=paras(text);
+  ctx.ps=ps;ctx.last=ps[ps.length-1]||'';ctx.first=ps[0]||'';
+  var words=(text.match(/[A-Za-zÀ-ÿ]+/g)||[]);ctx.w=words.length;ctx.chars=text.length;
+  var keys=(P.chaves||[]).map(nrm);
+  function hitsIn(s){var n=nrm(s),c=0;keys.forEach(function(k){if(n.indexOf(k)>=0)c++});return c}
+  ctx.hitsIn=hitsIn;ctx.hits=hitsIn(text);
+  var ln=text.split('\n').filter(function(s){return s.trim()});ctx.lines=ln;ctx.avgLine=ln.length?ln.reduce(function(a,s){return a+s.length},0)/ln.length:0;
+  var sents=text.split(/[.!?]+\s+|\n+/).filter(function(s){return s.trim().length>2});ctx.sents=sents.length;ctx.avgSent=sents.length?ctx.w/sents.length:0;
+  ctx.past=(ctx.n.match(/\b\w+(?:ou|ava|avam|eu|iu|iram|aram|eram|ia|iam|ei|amos|ou-se|ou-me)\b/g)||[]).length;
+  ctx.arg=(ctx.n.match(/\bpois\b|\bporque\b|uma vez que|visto que|ja que|isso ocorre|isso acontece|isso se deve|devido|em razao|por causa|consequentemente|dessa forma|desse modo|assim\b|portanto|o que\b|ocasionando|gerando|provocando|acarretando|sobretudo|por isso|isto e|ou seja|por exemplo/g)||[]).length;
+  var R={w:ctx.w,chars:ctx.chars,paras:ps.length,zero:null,flags:[],c:{},sc:{},tips:{c1:[],c2:[],c3:[],c4:[],c5:[]},checks:[]};
+  /* anulações / alertas */
+  if(ctx.w<25)R.zero='Texto insuficiente: com menos de ~25 palavras não há como avaliar (no ENEM, texto com até 7 linhas recebe nota zero).';
+  else if(ctx.hits===0)R.zero='Fuga ao tema: nenhuma palavra ligada ao tema foi encontrada. No ENEM, fuga total ao tema zera a redação.';
+  var gm=ngrams(P.mot.join(' '),6),gt=ngrams(text,6),cp=0;Object.keys(gt.set).forEach(function(k){if(gm.set[k])cp++});
+  if(gt.n&&cp/gt.n>=0.3){R.flags.push('Cópia de trechos dos textos motivadores: no ENEM, trechos copiados são desconsiderados e a cópia recorrente pode anular a redação.');R.copy=true}
+  /* C1 */
+  R.issues=analyze(text,P);
+  var d=ctx.w?R.issues.length/ctx.w*100:0;
+  R.dens=d;
+  R.c.c1=d<=0.0001?200:d<=1.2?160:d<=2.8?120:d<=5?80:d<=8?40:0;
+  if(R.issues.length){var byc={};R.issues.forEach(function(x){byc[x.cat]=(byc[x.cat]||0)+1});R.byCat=byc;R.tips.c1.push('Desvios encontrados: '+Object.keys(byc).map(function(k){return k+' ('+byc[k]+')'}).join(', ')+'.')}
+  /* C2 */
+  var T=Math.min(100,hitsIn(text)/Math.min(5,keys.length||5)*100);
+  if(R.zero&&/Fuga/.test(R.zero))T=0;else if(ctx.hits<=1)T=Math.min(T,35);
+  var chk=(CHECK[P.g]||[]).map(function(it){var ok=false;try{ok=!!it.t(ctx)}catch(e){}return{l:it.l,c:it.c,ok:ok,d:it.d}});
+  R.checks=chk;
+  var c2=chk.filter(function(x){return x.c==='c2'}),c5=chk.filter(function(x){return x.c==='c5'});
+  var g2=c2.length?c2.filter(function(x){return x.ok}).length/c2.length*100:T;
+  R.c.c2=snap((0.4*T+0.6*g2)/100*200);
+  if(R.copy)R.c.c2=Math.max(0,R.c.c2-80);
+  c2.forEach(function(x){if(!x.ok)R.tips.c2.push(x.d)});
+  if(T<60)R.tips.c2.push('Explore mais o tema: use palavras e ideias diretamente ligadas à proposta ('+(P.chaves||[]).slice(0,4).join(', ')+'...).');
+  /* C3 */
+  var pts=0,tot=6,mid=ps.slice(1,-1);
+  if(ps.length&&hitsIn(ps[ARGG[P.g]&&P.g!=='dis'&&ps.length>2&&ps[0].length<=90?1:0]||'')>=1)pts++;else R.tips.c3.push('A introdução precisa apresentar o tema e a tese.');
+  var devOk=0;mid.forEach(function(p){if(/pois|porque|isso|dessa|nesse|ja que|uma vez|visto|devido|consequ|exemplo|ou seja|assim/.test(nrm(p)))devOk++});
+  if(!ARGG[P.g]){if(ps.length>=2)pts++;else R.tips.c3.push('Divida o texto em mais de um parágrafo.')}
+  else if(devOk>=2||(ps.length>=3&&devOk>=1&&ctx.arg>=4)){pts++}else R.tips.c3.push('Desenvolva pelo menos dois argumentos (explique causas, consequências, exemplos).');
+  if(ctx.arg>=3)pts++;else R.tips.c3.push('Explique as ideias com relações de causa e consequência (isso ocorre porque..., o que gera...).');
+  var pwh=0;ps.forEach(function(p){if(hitsIn(p)>=1)pwh++});
+  if(pwh>=Math.min(3,ps.length)&&ps.length>=2)pts++;else R.tips.c3.push('Mantenha o tema presente em todos os parágrafos.');
+  var minC=P.g==='poe'?300:700;
+  if(ctx.chars>=minC)pts++;else R.tips.c3.push('Aprofunde: o texto está curto ('+ctx.chars+' caracteres); você pode usar até '+MAXC+'.');
+  if(ps.length>=1&&hitsIn(ctx.last)>=1)pts++;else R.tips.c3.push('Retome o tema na conclusão.');
+  R.c.c3=snap(pts/tot*200);
+  /* C4 */
+  var found={},rep={};
+  CONNS.forEach(function(c){var re=new RegExp('(?:^|[^a-z])'+c.replace(/ /g,'\\s+')+'(?=[^a-z]|$)','g'),m,cnt=0;while((m=re.exec(ctx.n)))cnt++;if(cnt){found[c]=cnt}});
+  var conn=Object.keys(found).filter(function(k){return k!=='e'&&k!=='mas'});
+  var nconn=conn.length;
+  var formal=ARGG[P.g]||P.g==='car'||P.g==='rec'||P.g==='ema'||P.g==='ofi'||P.g==='not'||P.g==='res'||P.g==='dsc';var sc=formal?[8,6,4,2,1]:[3,2,1,0,-1];if(formal&&!ARGG[P.g])sc=[6,5,3,2,1];
+  var s4=nconn>=sc[0]?200:nconn>=sc[1]?160:nconn>=sc[2]?120:nconn>=sc[3]?80:nconn>=sc[4]?40:0;
+  var over=conn.filter(function(k){return found[k]>=3&&k!=='que'});
+  if(over.length){s4-=40;R.tips.c4.push('Conectivo(s) repetido(s) demais: '+over.join(', ')+'. Varie.')}
+  var freq={};(ctx.n.match(/[a-z]{6,}/g)||[]).forEach(function(w){if(/^(?:porque|portanto|tambem|entretanto|contudo|alem|ademais|sociedade|brasil)/.test(w))return;freq[w]=(freq[w]||0)+1});
+  var rp=Object.keys(freq).filter(function(k){return freq[k]>=5});
+  if(rp.length){s4-=40;R.tips.c4.push('Palavras repetidas demais: '+rp.slice(0,4).join(', ')+'. Use sinônimos e pronomes ("esse problema", "tal fato").')}
+  var ref=(ctx.n.match(/\b(?:isso|esse|essa|esses|essas|tal|tais|desse|dessa|nesse|nessa|este|esta|aquele|aquela|o qual|a qual|cujo|cuja|ele|ela|eles|elas|lhe|lhes|seu|sua)\b/g)||[]).length;
+  if(ref<2&&ctx.w>80){s4-=40;R.tips.c4.push('Faltam retomadas por pronomes/expressões (esse, tal, essa situação).')}
+  if(nconn<sc[2]&&P.g!=='poe')R.tips.c4.push('Use mais conectivos variados no início de parágrafos e entre orações (além disso, ademais, por outro lado, portanto...).');
+  if(ARGG[P.g]&&ps.length>=3){var tr=0;ps.slice(1).forEach(function(p){if(new RegExp('^(?:'+CONN_START.replace(/\\s\+/g,' ').replace(/\[eé\]/g,'e')+')','i').test(nrm(p)))tr++});if(tr<ps.length-2)R.tips.c4.push('Inicie cada parágrafo com um conectivo que o ligue ao anterior.')}
+  R.c.c4=Math.max(0,Math.min(200,snap(s4)));
+  R.conn=conn;
+  /* C5 */
+  if(P.g==='dis'){
+    var lastN=nrm(ps.slice(Math.max(1,ps.length-1)).join(' ')),all=ctx.n,el={};
+    var zone=ps.length>=3?nrm(ps[ps.length-1]):all;
+    el.agente=/ministerio|governo|congresso|escola|midia|prefeitura|secretaria|poder publico|empresas|plataformas|\bong|familia|sociedade|stf|senado|cabe ao|cabe a|\bao estado|instituicoes|conselho|universidade|sistema unico/.test(zone);
+    el.acao=/(?:deve|devem|precisa|precisam|cabe|necessita)\s+(?:\w+\s+){0,3}?(?:\w+r)\b|\b(?:criar|ampliar|promover|investir|fiscalizar|implementar|incluir|estabelecer|oferecer|financiar|incentivar|realizar|garantir|desenvolver|instituir)\b/.test(zone);
+    el.meio=/por meio de|mediante|atraves de|por intermedio|via\b|com a criacao|por meio da|por meio dos/.test(zone);
+    el.fim=/a fim de|com o objetivo|para que|de modo que|com a finalidade|com o intuito|com o proposito|com vistas|de forma que|para garantir|para reduzir|para combater|para promover/.test(zone);
+    var ag2=(zone.match(/ministerio|governo federal|congresso|escola|midia|prefeitura|secretaria|poder publico|empresas|plataformas|\bong|familia|senado|universidade|instituicoes|mec\b/g)||[]);
+    var distinct={};ag2.forEach(function(a){distinct[a]=1});
+    el.det=Object.keys(distinct).length>=2||/ademais|alem disso|paralelamente|outrossim|ainda|tambem/.test(zone)&&/oficina|campanha|programa|multa|curso|palestra|fiscalizacao|convenio|parceria|beneficio|incentivo|rede|cartilha|aulas/.test(zone);
+    var n5=0;['agente','acao','meio','fim','det'].forEach(function(k){if(el[k])n5++});
+    R.prop=el;R.c.c5=n5*40;
+    if(VIOL.test(zone)){R.c.c5=0;R.flags.push('A proposta contém ideia que pode ferir direitos humanos (ex.: violência, pena de morte, tortura). No ENEM, isso zera a Competência 5.')}
+    var lbl={agente:'agente (quem vai agir)',acao:'ação (o que será feito)',meio:'meio/modo (por meio de...)',fim:'finalidade (a fim de...)',det:'detalhamento (um exemplo ou segundo agente/ação)'};
+    ['agente','acao','meio','fim','det'].forEach(function(k){if(!el[k])R.tips.c5.push('Falta '+lbl[k]+'.')});
+    if(!ps.length)R.c.c5=0;
+  }else{
+    var ok5=c5.filter(function(x){return x.ok}).length;
+    R.c.c5=c5.length?snap(ok5/c5.length*200):R.c.c3;
+    c5.forEach(function(x){if(!x.ok)R.tips.c5.push(x.d)});
+  }
+  /* total */
+  R.total=0;['c1','c2','c3','c4','c5'].forEach(function(k){R.total+=R.c[k]});
+  if(R.zero){R.total=0;R.c={c1:0,c2:0,c3:0,c4:0,c5:0}}
+  return R;
+}
+var CNAME={c1:'Competência 1 — Norma-padrão',c2:'Competência 2 — Tema, gênero e repertório',c3:'Competência 3 — Projeto de texto e argumentos',c4:'Competência 4 — Coesão e coerência',c5:'Competência 5 — Proposta / fechamento'};
+var CNAME5={c5:'Competência 5 — Fechamento e propósito do gênero'};
+function levelWord(s){return s>=200?'Nível 5':s>=160?'Nível 4':s>=120?'Nível 3':s>=80?'Nível 2':s>=40?'Nível 1':'Nível 0'}
+function hlText(text,issues){
+  var o='',p=0;issues.forEach(function(x){if(x.i<p)return;o+=eh(text.slice(p,x.i))+'<mark class="rmk" title="'+eh(x.cat+': '+x.msg+(x.fix?' → '+x.fix:''))+'">'+eh(text.slice(x.i,x.i+Math.max(x.len,1)))+'</mark>';p=x.i+Math.max(x.len,1)});
+  return o+eh(text.slice(p));
+}
+function redBest(id){var h=(S.red&&S.red.h&&S.red.h[id])||[];var b=null;h.forEach(function(x){if(b===null||x.n>b)b=x.n});return b}
+function redListHTML(){
+  var gs=Object.keys(GEN).filter(function(g){return RED.some(function(p){return p.g===g})});
+  var chips='<button class="chip" aria-pressed="'+(RF.g==='all')+'" data-rg="all">Todos ('+RED.length+')</button>'+gs.map(function(g){return '<button class="chip" aria-pressed="'+(RF.g===g)+'" data-rg="'+g+'">'+GEN[g]+'</button>'}).join('');
+  var list=RED.filter(function(p){return RF.g==='all'||p.g===RF.g}).map(function(p){
+    var b=redBest(p.id);
+    return '<button class="card tile" data-rp="'+p.id+'"><span class="tag">'+GEN[p.g]+'</span><h3>'+eh(p.tit)+'</h3><span class="small muted">'+eh(p.tema)+'</span><span class="small">'+(b===null?'<span class="muted">Ainda não feita</span>':'Melhor nota: <b>'+b+'</b>/1000')+'</span></button>'}).join('');
+  return '<div><h1>Redação</h1><p class="muted" style="margin-top:6px">Propostas de todos os gêneros, com texto de até <b>'+MAXC+' caracteres</b>. A correção automática usa os critérios do ENEM (5 competências, 0 a 200 cada, total de 1000) e as normas ortográficas e gramaticais.</p></div>'+
+   '<div class="chips">'+chips+'</div><div class="grid">'+list+'</div>'+
+   '<div class="card small muted">Aviso: a correção é uma <b>estimativa automática</b>, baseada em regras e palavras-chave. Ela não substitui um corretor humano, não verifica a veracidade do repertório e não encontra todos os erros possíveis.</div>';
+}
+function redEditorHTML(){
+  var P=RBY[RF.id];if(!P)return redListHTML();
+  var txt=RF.txt;
+  var mot=P.mot.map(function(m){return '<p class="small">'+eh(m)+'</p>'}).join('');
+  var out='<div class="row" style="align-items:center"><button class="btn" data-rback>← Propostas</button><span class="tag">'+GEN[P.g]+'</span></div>'+
+   '<div class="card" style="display:flex;flex-direction:column;gap:10px"><h2>'+eh(P.tit)+'</h2><p><b>Tema:</b> '+eh(P.tema)+'</p><div class="card" style="background:var(--pen-soft);border-color:transparent;display:flex;flex-direction:column;gap:6px"><div class="small muted" style="text-transform:uppercase;letter-spacing:.06em">Textos motivadores</div>'+mot+'</div><p class="small"><b>Comando:</b> '+eh(P.cmd)+'</p></div>'+
+   '<div class="card" style="display:flex;flex-direction:column;gap:10px"><label for="rtxt" style="font-weight:600">Seu texto</label><textarea id="rtxt" class="rtxt" maxlength="'+MAXC+'" rows="14" spellcheck="false" placeholder="Escreva aqui (no máximo '+MAXC+' caracteres). Separe os parágrafos com Enter.">'+eh(txt)+'</textarea><div class="row" style="justify-content:space-between;align-items:center"><span class="small muted" id="rcount">'+txt.length+' / '+MAXC+' caracteres · ~'+Math.ceil(txt.length/75)+' linhas</span></div><div class="row"><button class="btn primary" id="rgo">Corrigir redação</button><button class="btn" id="rclr">Limpar</button></div></div>';
+  if(RF.res)out+=redResultHTML(P,RF.res,txt);
+  return out;
+}
+function barHTML(k,P,R){
+  var s=R.c[k],p=Math.round(s/2),cl=s>=160?'hi':s>=80?'mid':'low';
+  var nm=(k==='c5'&&P.g!=='dis')?CNAME5.c5:CNAME[k];
+  if(k==='c5'&&P.g==='dis')nm='Competência 5 — Proposta de intervenção';
+  var tips=R.tips[k].length?'<ul class="small" style="margin:6px 0 0;padding-left:18px">'+R.tips[k].map(function(t){return '<li>'+eh(t)+'</li>'}).join('')+'</ul>':'';
+  var d=band(s,NIVEL[k]);
+  return '<div class="rc"><div class="tb"><span class="name">'+nm+'</span><span class="pct">'+s+'</span><div class="track"><div class="fill '+cl+'" style="width:'+p+'%"></div></div></div><div class="small muted" style="margin-top:4px">'+levelWord(s)+' · '+d+'</div>'+tips+'</div>';
+}
+function redResultHTML(P,R,txt){
+  var out='<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row" style="align-items:baseline;justify-content:space-between"><h2>Resultado</h2><span class="stat"><b>'+R.total+'</b><span>de 1000</span></span></div>';
+  if(R.zero)out+='<div class="card" style="background:var(--bad-soft);border-color:transparent">'+eh(R.zero)+'</div>';
+  R.flags.forEach(function(f){out+='<div class="card small" style="background:var(--bad-soft);border-color:transparent">⚠ '+eh(f)+'</div>'});
+  if(P.g!=='dis')out+='<div class="small muted">Para este gênero, as competências do ENEM foram adaptadas (C2 e C5 avaliam estrutura e fechamento próprios do gênero; a nota é uma referência de qualidade, não uma nota oficial).</div>';
+  out+=['c1','c2','c3','c4','c5'].map(function(k){return barHTML(k,P,R)}).join('');
+  out+='</div>';
+  out+='<div class="card" style="display:flex;flex-direction:column;gap:8px"><h2>Checklist do gênero</h2>'+R.checks.map(function(x){return '<div class="small" style="display:flex;gap:8px"><b style="color:'+(x.ok?'var(--ok)':'var(--bad)')+'">'+(x.ok?'✓':'✗')+'</b><span>'+eh(x.l)+(x.ok?'':'<br><span class="muted">'+eh(x.d)+'</span>')+'</span></div>'}).join('')+'</div>';
+  out+='<div class="card" style="display:flex;flex-direction:column;gap:8px"><h2>Desvios encontrados ('+R.issues.length+')</h2>'+
+   (R.issues.length?'<p class="rtext">'+hlText(txt,R.issues)+'</p><div style="display:flex;flex-direction:column;gap:6px">'+R.issues.slice(0,25).map(function(x){return '<div class="small"><b>'+eh(x.cat)+':</b> “'+eh(txt.substr(x.i,Math.max(x.len,1)))+'” — '+eh(x.msg)+(x.fix?' <b>Sugestão:</b> '+eh(x.fix):'')+'</div>'}).join('')+(R.issues.length>25?'<div class="small muted">… e mais '+(R.issues.length-25)+' desvios.</div>':'')+'</div>':'<p class="small">Nenhum desvio encontrado pelas regras automáticas. Revise mesmo assim: o corretor automático não detecta todos os erros.</p>')+'</div>';
+  out+='<div class="card" style="display:flex;flex-direction:column;gap:8px"><h2>Correção detalhada por IA</h2><p class="small muted">Disponível na versão do Claude: a IA lê o texto inteiro e comenta como um corretor, com base nas 5 competências do ENEM.</p><div id="rai-wrap">'+(RF.ai?'<div class="rai">'+aiFmt(RF.ai)+'</div>':'')+'</div><div class="row"><button class="btn" id="rai" hidden>Pedir correção detalhada à IA</button></div></div>';
+  out+='<details class="card"><summary style="cursor:pointer;font-weight:600">Ver texto-modelo ('+P.modelo.length+' caracteres)</summary><p class="small muted" style="margin:8px 0">Um exemplo possível, não o único. Compare a estrutura, não copie.</p><div class="rtext">'+eh(P.modelo).replace(/\n/g,'<br>')+'</div></details>';
+  var h=(S.red&&S.red.h&&S.red.h[P.id])||[];
+  if(h.length)out+='<div class="card small"><b>Histórico:</b> '+h.slice(-8).map(function(x){return x.n}).join(' → ')+'</div>';
+  return out;
+}
+function aiFmt(t){return eh(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function redAIPrompt(P,txt,R){
+  return 'Você é corretor(a) experiente de redações do ENEM e revisor(a) de língua portuguesa. Corrija o texto abaixo, escrito para a proposta indicada. Gênero pedido: '+GEN[P.g]+'. Tema: '+P.tema+'. Comando: '+P.cmd+'\n\nCritérios (ENEM): C1 norma-padrão; C2 compreensão do tema, gênero/estrutura e repertório; C3 projeto de texto e argumentação; C4 coesão e coerência; C5 proposta de intervenção (para dissertativo) ou fechamento/propósito (outros gêneros). Cada competência vale 0, 40, 80, 120, 160 ou 200.\n\nResponda em português, em até 380 palavras, neste formato:\n**Notas:** C1 x · C2 x · C3 x · C4 x · C5 x · Total x/1000\n**Pontos fortes:** (2 itens)\n**Erros de ortografia, acentuação, concordância, regência, crase e pontuação:** liste com o trecho e a correção (máx. 8)\n**Como melhorar:** 3 sugestões práticas\nSeja justo(a) e específico(a). Se algo não puder ser verificado (ex.: veracidade de um dado), diga isso.\n\nA correção automática de apoio estimou '+R.total+'/1000 (use só como referência).\n\nTEXTO DO ESTUDANTE:\n'+txt;
+}
+function bindRed(){
+  var app=$('#app');
+  app.onclick=function(ev){
+    var b=ev.target.closest('[data-rg],[data-rp],[data-rback]');if(!b)return;
+    if(b.dataset.rg){RF.g=b.dataset.rg;render()}
+    else if(b.dataset.rp){RF.id=b.dataset.rp;RF.res=null;RF.ai=null;RF.txt=((S.red&&S.red.dr)||{})[RF.id]||'';render();window.scrollTo(0,0)}
+    else if(b.hasAttribute('data-rback')){saveDraft();RF.id=null;RF.res=null;RF.ai=null;render();window.scrollTo(0,0)}
+  };
+  var ta=$('#rtxt');
+  if(ta){
+    ta.oninput=function(){RF.txt=ta.value;var c=$('#rcount');if(c)c.textContent=ta.value.length+' / '+MAXC+' caracteres · ~'+Math.ceil(ta.value.length/75)+' linhas';clearTimeout(RF.dt);RF.dt=setTimeout(saveDraft,700)};
+    $('#rgo').onclick=function(){
+      RF.txt=ta.value.slice(0,MAXC);saveDraft();var P=RBY[RF.id];
+      if(!RF.txt.trim()){return}
+      RF.res=evaluate(RF.txt,P);RF.ai=null;
+      S.red=S.red||{dr:{},h:{}};S.red.h=S.red.h||{};(S.red.h[P.id]=S.red.h[P.id]||[]).push({t:Date.now(),n:RF.res.total,c:[RF.res.c.c1,RF.res.c.c2,RF.res.c.c3,RF.res.c.c4,RF.res.c.c5]});
+      if(S.red.h[P.id].length>20)S.red.h[P.id]=S.red.h[P.id].slice(-20);
+      var d=today();S.d[d]=(S.d[d]||0)+1;
+      save();render();var r=document.querySelector('#app .card + .card + .card');var x=$('#rgo');window.scrollTo({top:(document.querySelectorAll('#app>.card')[2]||document.body).offsetTop-70,behavior:'smooth'});
+    };
+    $('#rclr').onclick=function(){RF.txt='';RF.res=null;RF.ai=null;saveDraft();render()};
+  }
+  var ai=$('#rai');
+  if(ai&&window.claude&&window.claude.use){
+    window.claude.use('sample').then(function(sample){
+      if(!sample||!$('#rai'))return;
+      var btn=$('#rai');btn.hidden=false;
+      btn.onclick=function(){
+        if(RF.aiBusy)return;RF.aiBusy=true;btn.disabled=true;btn.textContent='A IA está corrigindo…';
+        var P=RBY[RF.id],box=$('#rai-wrap');
+        sample(redAIPrompt(P,RF.txt,RF.res),{modelTier:'default',cache:false,onText:function(o){RF.ai=o.text;if(box)box.innerHTML='<div class="rai">'+aiFmt(o.text)+'</div>'}}).then(function(r){RF.ai=r.text;if(box)box.innerHTML='<div class="rai">'+aiFmt(r.text)+'</div>'}).catch(function(e){var m=e&&e.code==='not_granted'?'Você não autorizou o uso da IA nesta página.':e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':'Não foi possível obter a correção da IA agora.';if(box)box.innerHTML='<p class="small" style="color:var(--bad)">'+m+'</p>'}).then(function(){RF.aiBusy=false;var b2=$('#rai');if(b2){b2.disabled=false;b2.textContent='Pedir correção detalhada à IA'}});
+      };
+    }).catch(function(){});
+  }
+}
+function saveDraft(){if(!RF.id)return;S.red=S.red||{dr:{},h:{}};S.red.dr=S.red.dr||{};if(S.red.dr[RF.id]===RF.txt)return;S.red.dr[RF.id]=RF.txt;save()}
+function redHTML(){return RF.id?redEditorHTML():redListHTML()}
+window.APP={evaluate:evaluate,RBY:function(){return RBY},RED:function(){return RED},analyze:analyze};
+
 /* ---------- carga ---------- */
 function fetchJSON(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
 loadLocal();
-Promise.all([fetchJSON('temas.json'),fetchJSON('questoes.json')]).then(function(r){
-  TOPICS=r[0];QS=r[1];
+Promise.all([fetchJSON('temas.json'),fetchJSON('questoes.json'),fetchJSON('redacoes.json').catch(function(){return []})]).then(function(r){
+  TOPICS=r[0];QS=r[1];RED=r[2];RED.forEach(function(p){RBY[p.id]=p});
   TOPICS.forEach(function(t){TBY[t.id]=t});QS.forEach(function(q){QBY[q.id]=q});
   route();initDb();
 }).catch(function(){$('#app').innerHTML='<div class="card empty">Não foi possível carregar o conteúdo. Recarregue a página.</div>'});
